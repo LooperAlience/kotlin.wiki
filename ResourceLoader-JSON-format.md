@@ -1,35 +1,37 @@
-1. request server resource list
-  * request custom header
-    * lang: current language
-    * appInfo: appVersion_deviceModel_deviceVersion
-  * response json
-    ```json
-    {
-      "api":["resId", ],
-      "i18n":["resId", ],
-      "style":["resId", ],
-      "sql":["resId", ]
-    }
-    ```
-2. calculate uncached resources and request resource
+1. request resource
   * request custom header
     * lang: current language
     * appInfo: appVersion_deviceModel_deviceVersion
   * request json
     ```json
     {
-      "api":["resId", ],
-      "i18n":["resId", ],
-      "style":["resId", ],
-      "sql":["resId", ]
+      "id":"cached resId"
     }
     ```
   * response json
     ```json
+    salt-dskllskjssd
     {
-      "api":{},
-      "i18n":{},
-      "style":{},
-      "sql":{}
+      "data":{
+        "id":"cached resId",
+        "api":{
+          "api0":false,
+          "api1":{}
+        },
+        "i18n":{},
+        "style":{},
+        "sql":{}
+      }
+    }
+    ```
+  * response error
+    ```json
+    salt-dskllskjssd
+    {
+      "error":[{
+        "method":"applink",
+        "message":"update app",
+        "param":["https://playstore..."]
+      }]
     }
     ```
