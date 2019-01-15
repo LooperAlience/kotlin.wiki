@@ -1,11 +1,11 @@
-1. request resource
+1. resource 
   * request custom header
     * lang: current language
     * appInfo: appVersion_deviceModel_deviceVersion
   * request json
     ```json
     {
-      "id":"cached resId"
+      "id":["cached resId"]
     }
     ```
   * response json
@@ -13,15 +13,16 @@
     salt-dskllskjssd
     {
       "data":{
-        "id":"cached resId",
-        "api":{
-          "api0":false,
-          "api1":{}
-        },
-        "i18n":{},
-        "style":{},
-        "sql":{}
-      }
+        "remove":["resId"],
+        "resId":{
+          "api":{
+            "api0":{}
+          },
+          "i18n":{},
+          "style":{},
+          "sql":{},
+          "ruleset":{}
+        }
     }
     ```
   * response error
@@ -34,4 +35,14 @@
         "param":["https://playstore..."]
       }]
     }
+    ```
+2. local database
+  * ch_res
+    ```sql
+    CREATE TABLE IF NOT EXISTS ch_res(
+      res_rowid INTEGER PRIMARY KEY AUTOINCREMENT,
+      id VARCHAR(255) NOT null,
+      contents TEXT NOT null,
+      UNIQUE(id)
+    )
     ```
