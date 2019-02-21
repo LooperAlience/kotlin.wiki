@@ -226,6 +226,7 @@ Ch.asset.show(et:EditText)
 Ch.permission(act:AppCompatActivity, code:Int):Permission
 ```
 안드로이드 퍼미션 처리기
+* [[예제] 퍼미션 처리](https://github.com/ChelaFramework/kotlin/blob/master/app/src/main/java/chela/androidTest/MainActivity.kt)
 ```kt
 with(Ch.permission(this, 15)){
     permissions(
