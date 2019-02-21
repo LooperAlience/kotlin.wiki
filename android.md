@@ -39,13 +39,74 @@ Log.i("ch", Ch.app.deviceVersion()) //2.3.6
 ### Ch.app.resS2I()
 ```kt
 Ch.app.resS2I(type:String, name:String):Int
-* type의 종류 "drawable", "id", "layout", "font", "string" 
+
+* type의 종류 "drawable", "id", "layout", "font", "string" ...
 ```
-문자열로 Resource 가져오기
+리소스 타입과 리소스 이름(문자열)으로 Resource ID 가져오기
 ```kt
 resS2I("drawable", "image")
 ```
 
+### Ch.app.resDrawable()
+```kt
+Ch.app.resDrawable(v: String):Int
+```
+리소스 이름(문자열)으로 Drawable Resource ID 가져오기
+```kt
+Ch.app.resDrawable("image")
+```
+
+### Ch.app.resId()
+```kt
+Ch.app.resId(v: String):Int
+```
+리소스 이름(문자열)으로 Id Resource ID 가져오기
+```kt
+Ch.app.resId("text0")
+```
+
+### Ch.app.resLayout()
+```kt
+Ch.app.resLayout(v: String):Int
+```
+리소스 이름(문자열)으로 Layout Resource ID 가져오기
+```kt
+Ch.app.resLayout("layout0")
+```
+
+### Ch.app.resFont()
+```kt
+Ch.app.resFont(v: String):Int
+```
+문자열로 Font Resource ID 가져오기
+```kt
+Ch.app.resFont("font0")
+```
+
+### Ch.app.resName()
+```kt
+Ch.app.resName(id: Int):String
+```
+Resource ID로 리소스의 EntryName 가져오기
+```kt
+Ch.app.resName(resID)
+```
+
+### Ch.app.drawable()
+```kt
+Ch.app.drawable(v:String):Drawable?
+```
+리소스 이름(문자열)으로 리소스의 Drawable 가져오기
+
+```kt
+Ch.app.drawable(Int):Drawable?
+```
+리소스 ID로 리소스의 Drawable 가져오기
+
+```kt
+Ch.app.drawable("image")
+Ch.app.drawable(resID)
+```
 
 ## Ch.clipBoard
 
