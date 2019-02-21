@@ -184,3 +184,16 @@ FileOutputStream(db).use {
     it.close()
 }
 ```
+
+### Ch.asset.string()
+```kt
+Ch.asset.string(path:String):String
+```
+안드로이드 Asset 파일 읽어서 String으로 가져오기
+```kt
+Ch.asset.string(path: String, block:(String)->Unit)
+```
+
+```kt
+JSONObject(Ch.asset.string(assetPath))
+```
