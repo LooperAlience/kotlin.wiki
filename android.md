@@ -1,4 +1,4 @@
-## Ch.app[목차]
+### Ch.app[목차]
 * [Ch.app.appVersion()](https://github.com/ChelaFramework/kotlin/wiki/android#chappappversion)
 * [Ch.app.deviceId()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceId)
 * [Ch.app.deviceModel()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceModel)
@@ -12,8 +12,14 @@
 * [Ch.app.drawable()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdrawable)
 * [Ch.app.bitmap2Drawable()](https://github.com/ChelaFramework/kotlin/wiki/android#chappbitmap2Drawable)
 * [Ch.app.string()](https://github.com/ChelaFramework/kotlin/wiki/android#chappstring)
-## Ch.clipBoard[목차]
+### Ch.clipBoard[목차]
 * [Ch.clipBoard.copy()](https://github.com/ChelaFramework/kotlin/wiki/android#chclipBoardcopy)
+### Ch.asset[목차]
+* [Ch.asset.bytes()](https://github.com/ChelaFramework/kotlin/wiki/android#chassetbytes)
+
+
+***
+
 
 ## Ch.app
 
@@ -159,4 +165,22 @@ Ch.clipBoard.copy(v:String):Unit
 임의의 데이터를 시스템 클립보드에 저장
 ```kt
 Ch.clipBoard.copy("str")
+```
+
+## Ch.asset
+
+### Ch.asset.bytes()
+```kt
+Ch.asset.bytes(path:String):ByteArray
+```
+안드로이드 Asset 파일 읽어서 InputStream을 ByteArray로 바꿔서 가져오기
+```kt
+Ch.asset.bytes(path: String, block:(ByteArray)->Unit)
+```
+
+```kt
+FileOutputStream(db).use {
+    it.write(Ch.asset.bytes(assetPath))
+    it.close()
+}
 ```
