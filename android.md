@@ -20,6 +20,8 @@
 ### Ch.keyboard[목차]
 * [Ch.keyboard.hide()](https://github.com/ChelaFramework/kotlin/wiki/android#chkeyboardhide)
 * [Ch.keyboard.show()](https://github.com/ChelaFramework/kotlin/wiki/android#chkeyboardshow)
+### Ch.permission[목차]
+* [Ch.permission()](https://github.com/ChelaFramework/kotlin/wiki/android#chpermission)
 
 ***
 
@@ -219,3 +221,28 @@ Ch.asset.show(et:EditText)
 ```
 안드로이드 키보드를 보이게 함
 
+## Ch.permission
+```kt
+Ch.Ch.permission(act:AppCompatActivity, code:Int):Permission
+```
+안드로이드 퍼미션 처리기
+```kt
+with(Ch.permission(this, 15)){
+    permissions(
+        Manifest.permission.READ_CONTACTS,
+        Manifest.permission.WRITE_CONTACTS,
+        Manifest.permission.CALL_PHONE,
+        Manifest.permission.READ_CALENDAR
+    )
+    ok{Log.i("ch", "all permitted")}
+    neverAsk{Log.i("ch", "_never ask:$it")}
+    denied{ p, res->
+        Log.i("ch", "_denied:$p")
+        res.request()
+    }
+    request()
+}
+override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray){
+    Ch.permission.result(this, requestCode, permissions, grantResults)
+}
+```
