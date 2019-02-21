@@ -22,7 +22,7 @@
 * [Ch.keyboard.show()](https://github.com/ChelaFramework/kotlin/wiki/android#chkeyboardshow)
 ### Ch.permission[목차]
 * [Ch.permission()](https://github.com/ChelaFramework/kotlin/wiki/android#chpermission)
-
+### Ch.shared[목차]
 ***
 
 
@@ -246,4 +246,16 @@ with(Ch.permission(this, 15)){
 override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray){
     Ch.permission.result(this, requestCode, permissions, grantResults)
 }
+```
+
+## Ch.shared
+
+### Ch.shared.name()
+```kt
+Ch.shared.name(k:String):Item
+```
+SharedPreferences에 저장하고 값 가져오기
+```kt
+Ch.shared.name("ch").s("dp", rsaEncrypt(pw))
+var pw = ChShared.name("ch").s("dp")
 ```
