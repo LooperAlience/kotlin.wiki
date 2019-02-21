@@ -23,6 +23,7 @@
 ### Ch.permission[목차]
 * [Ch.permission()](https://github.com/ChelaFramework/kotlin/wiki/android#chpermission)
 ### Ch.shared[목차]
+* [Ch.shared.name()](https://github.com/ChelaFramework/kotlin/wiki/android#chsharedname)
 ***
 
 
