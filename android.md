@@ -108,6 +108,31 @@ Ch.app.drawable("image")
 Ch.app.drawable(resID)
 ```
 
+### Ch.app.bitmap2Drawable()
+```kt
+Ch.app.bitmap2Drawable(v:Bitmap): BitmapDrawable
+```
+Bitmap 타입을 BitmapDrawable로 변경
+```kt
+Ch.app.bitmap2Drawable(bitmap)
+```
+
+### Ch.app.string()
+```kt
+Ch.app.string(v:String):String
+```
+리소스 이름(문자열)으로 리소스의 String value 가져오기
+
+```kt
+Ch.app.string(v:Int):String
+```
+리소스 ID로 리소스의 String value 가져오기
+
+```kt
+Ch.app.string("str0")
+Ch.app.string(resID)
+```
+
 ## Ch.clipBoard
 
 ### Ch.clipBoard.copy()
