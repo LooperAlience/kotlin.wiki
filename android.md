@@ -223,7 +223,7 @@ Ch.asset.show(et:EditText)
 
 ## Ch.permission
 ```kt
-Ch.Ch.permission(act:AppCompatActivity, code:Int):Permission
+Ch.permission(act:AppCompatActivity, code:Int):Permission
 ```
 안드로이드 퍼미션 처리기
 ```kt
