@@ -17,7 +17,9 @@
 ### Ch.asset[목차]
 * [Ch.asset.bytes()](https://github.com/ChelaFramework/kotlin/wiki/android#chassetbytes)
 * [Ch.asset.string()](https://github.com/ChelaFramework/kotlin/wiki/android#chassetstring)
-
+### Ch.keyboard[목차]
+* [Ch.keyboard.hide()](https://github.com/ChelaFramework/kotlin/wiki/android#chkeyboardhide)
+* [Ch.keyboard.show()](https://github.com/ChelaFramework/kotlin/wiki/android#chkeyboardshow)
 
 ***
 
@@ -198,3 +200,22 @@ Ch.asset.string(path: String, block:(String)->Unit)
 ```kt
 JSONObject(Ch.asset.string(assetPath))
 ```
+
+## Ch.keyboard
+
+### Ch.keyboard.hide()
+```kt
+Ch.keyboard.hide(act:AppCompatActivity):Unit
+```
+안드로이드 키보드를 사라지게 함
+```kt
+Ch.keyboard.hide(activity)
+```
+
+### Ch.asset.show()
+```kt
+Ch.asset.show():Unit
+Ch.asset.show(et:EditText)
+```
+안드로이드 키보드를 보이게 함
+
