@@ -2,13 +2,18 @@
 * [Ch.app.appVersion()](https://github.com/ChelaFramework/kotlin/wiki/android#chappappversion)
 * [Ch.app.deviceId()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceId)
 * [Ch.app.deviceModel()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceModel)
-* [Ch.app.deviceModel()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceModel)
-* [Ch.app.deviceModel()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceModel)
-* [Ch.app.deviceModel()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceModel)
-* [Ch.app.deviceModel()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceModel)
-* [Ch.app.deviceModel()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceModel)
-* [Ch.app.deviceModel()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceModel)
-* [Ch.app.deviceModel()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceModel)
+* [Ch.app.deviceVersion()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceVersion)
+* [Ch.app.resS2I()](https://github.com/ChelaFramework/kotlin/wiki/android#chappresS2I)
+* [Ch.app.resDrawable()](https://github.com/ChelaFramework/kotlin/wiki/android#chappresDrawable)
+* [Ch.app.resId()](https://github.com/ChelaFramework/kotlin/wiki/android#chappresId)
+* [Ch.app.resLayout()](https://github.com/ChelaFramework/kotlin/wiki/android#chappresLayout)
+* [Ch.app.resFont()](https://github.com/ChelaFramework/kotlin/wiki/android#chappresFont)
+* [Ch.app.resName()](https://github.com/ChelaFramework/kotlin/wiki/android#chappresName)
+* [Ch.app.drawable()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdrawable)
+* [Ch.app.bitmap2Drawable()](https://github.com/ChelaFramework/kotlin/wiki/android#chappbitmap2Drawable)
+* [Ch.app.string()](https://github.com/ChelaFramework/kotlin/wiki/android#chappstring)
+## Ch.clipBoard
+* [Ch.clipBoard.copy()](https://github.com/ChelaFramework/kotlin/wiki/android#chclipBoardcopy)
 
 ## Ch.app
 
