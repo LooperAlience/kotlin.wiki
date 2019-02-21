@@ -174,7 +174,7 @@ Ch.clipBoard.copy("str")
 ```kt
 Ch.asset.bytes(path:String):ByteArray
 ```
-안드로이드 Asset 파일 읽어서 InputStream을 ByteArray로 바꿔서 가져오기
+안드로이드 Asset 파일 읽어서 ByteArray로 가져오기
 ```kt
 Ch.asset.bytes(path: String, block:(ByteArray)->Unit)
 ```
