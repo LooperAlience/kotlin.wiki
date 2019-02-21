@@ -2,6 +2,13 @@
 * [Ch.app.appVersion()](https://github.com/ChelaFramework/kotlin/wiki/android#chappappversion)
 * [Ch.app.deviceId()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceId)
 * [Ch.app.deviceModel()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceModel)
+* [Ch.app.deviceModel()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceModel)
+* [Ch.app.deviceModel()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceModel)
+* [Ch.app.deviceModel()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceModel)
+* [Ch.app.deviceModel()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceModel)
+* [Ch.app.deviceModel()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceModel)
+* [Ch.app.deviceModel()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceModel)
+* [Ch.app.deviceModel()](https://github.com/ChelaFramework/kotlin/wiki/android#chappdeviceModel)
 
 ## Ch.app
 
