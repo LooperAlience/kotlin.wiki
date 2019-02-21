@@ -1,3 +1,6 @@
+Ch.app.appVersion()
+
+
 ## Ch.app
 
 ### Ch.app.appVersion()
