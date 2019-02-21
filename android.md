@@ -16,6 +16,7 @@
 * [Ch.clipBoard.copy()](https://github.com/ChelaFramework/kotlin/wiki/android#chclipBoardcopy)
 ### Ch.asset[목차]
 * [Ch.asset.bytes()](https://github.com/ChelaFramework/kotlin/wiki/android#chassetbytes)
+* [Ch.asset.string()](https://github.com/ChelaFramework/kotlin/wiki/android#chassetstring)
 
 
 ***
