@@ -1,5 +1,4 @@
-Ch.app.appVersion()
-
+[Ch.app.appVersion()](https://github.com/ChelaFramework/kotlin/wiki/android#chappappversion)
 
 ## Ch.app
 
