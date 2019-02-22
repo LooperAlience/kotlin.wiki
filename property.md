@@ -17,83 +17,83 @@
 
 ## Event
 
-### Ch.app.click()
+### Ch.prop.click()
 ```kt
-Ch.app.click(view: View, v:OnClickListener)
+Ch.prop.click(view: View, v:OnClickListener)
 ```
 View에 클릭 리스너 처리
 ```kt
 Ch.prop.click(view, View.OnClickListener { ... })
 ```
 
-### Ch.app.longClick()
+### Ch.prop.longClick()
 ```kt
-Ch.app.longClick(view: View, v:OnLongClickListener)
+Ch.prop.longClick(view: View, v:OnLongClickListener)
 ```
 View에 롱 클릭 리스너 처리
 ```kt
 Ch.prop.longClick(view, View.OnLongClickListener{ ... })
 ```
 
-### Ch.app.clickable()
+### Ch.prop.clickable()
 ```kt
-Ch.app.clickable(view: View, v:Boolean)
+Ch.prop.clickable(view: View, v:Boolean)
 ```
 View에 clickable 처리
 ```kt
 Ch.prop.clickable(view, true)
 ```
 
-### Ch.app.longClickable()
+### Ch.prop.longClickable()
 ```kt
-Ch.app.longClickable(view: View, v:Boolean)
+Ch.prop.longClickable(view: View, v:Boolean)
 ```
 View에 LongClickable 처리
 ```kt
 Ch.prop.longClickable(view, true)
 ```
 
-### Ch.app.focusChange()
+### Ch.prop.focusChange()
 ```kt
-Ch.app.focusChange(view: EditText, v:OnFocusChangeListener)
+Ch.prop.focusChange(view: EditText, v:OnFocusChangeListener)
 ```
 View에 OnFocusChangeListener 처리
 ```kt
 Ch.prop.focusChange(view, View.OnFocusChangeListener{ ... })
 ```
 
-### Ch.app.focusable()
+### Ch.prop.focusable()
 ```kt
-Ch.app.focusable(view: View, v:Boolean)
-Ch.app.focusable(view: View, v:Number)
-Ch.app.focusable(view: View, v:Any)
+Ch.prop.focusable(view: View, v:Boolean)
+Ch.prop.focusable(view: View, v:Number)
+Ch.prop.focusable(view: View, v:Any)
 ```
 View에 focusable 처리
 ```kt
 Ch.prop.focusable(view, true)
 ```
 
-### Ch.app.focusableInTouchMode()
+### Ch.prop.focusableInTouchMode()
 ```kt
-Ch.app.focusableInTouchMode(view: View, v:Boolean)
+Ch.prop.focusableInTouchMode(view: View, v:Boolean)
 ```
 View에 FocusableInTouchMode 처리
 ```kt
 Ch.prop.focusableInTouchMode(view, true)
 ```
 
-### Ch.app.focus()
+### Ch.prop.focus()
 ```kt
-Ch.app.focus(view: View, v:Boolean)
+Ch.prop.focus(view: View, v:Boolean)
 ```
 View에 focus 처리
 ```kt
 Ch.prop.focus(view, true)
 ```
 
-### Ch.app.textChanged()
+### Ch.prop.textChanged()
 ```kt
-Ch.app.textChanged(view: EditText, v:Ch.OnTextChanged)
+Ch.prop.textChanged(view: EditText, v:Ch.OnTextChanged)
 ```
 View에 TextChangedListener 처리
 ```kt
