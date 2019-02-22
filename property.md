@@ -194,13 +194,36 @@ Ch.prop.move(view, move)
 ```
 
 
-## Event
+## Image
 
-### Ch.prop.click()
+### Ch.prop.image()
 ```kt
-Ch.prop.click(view: View, v:OnClickListener)
+Ch.prop.image(view: View, v:Int) // ResourceID
+Ch.prop.image(view: View, v:String) // Drawable name
+Ch.prop.image(view: View, v:Drawable) // Drawable
+Ch.prop.image(view: View, v:Bitmap) // Bitmap
 ```
-View에 클릭 리스너 처리
+ImageView에 image 설정
 ```kt
-Ch.prop.click(view, View.OnClickListener { ... })
+Ch.prop.image(imageView, ResourceID)
+```
+
+## Layout
+
+### Ch.prop.width()
+```kt
+Ch.prop.width(view: View, v:Number)
+```
+view에 width 설정
+```kt
+Ch.prop.layout.width(v, 14.0.DptoPx)
+```
+
+### Ch.prop.height()
+```kt
+Ch.prop.height(view: View, v:Number)
+```
+view에 height설정
+```kt
+Ch.prop.layout.height(v, 14.0.DptoPx)
 ```
