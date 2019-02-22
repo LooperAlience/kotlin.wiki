@@ -192,3 +192,15 @@ val move = object:Ch.Touch{
 }
 Ch.prop.move(view, move)
 ```
+
+
+## Event
+
+### Ch.prop.click()
+```kt
+Ch.prop.click(view: View, v:OnClickListener)
+```
+View에 클릭 리스너 처리
+```kt
+Ch.prop.click(view, View.OnClickListener { ... })
+```
