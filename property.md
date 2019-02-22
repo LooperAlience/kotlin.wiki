@@ -15,13 +15,13 @@
 ***
 
 
-## Ch.app
+## Event
 
-### Ch.app.appVersion()
+### Ch.app.click()
 ```kt
-Ch.app.appVersion():String
+Ch.app.click(view: View, v:Any)
 ```
-애플리케이션의 버전을 가져옴
+View에 클릭 리스너 처리
 ```kt
-Log.i("ch", Ch.app.appVersion()) //1.0
+Ch.prop.click(View, View.OnClickListener { ... })
 ```
