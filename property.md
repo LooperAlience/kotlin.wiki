@@ -61,3 +61,47 @@ View에 OnFocusChangeListener 처리
 ```kt
 Ch.prop.focusChange(view, View.OnFocusChangeListener{ ... })
 ```
+
+### Ch.app.focusable()
+```kt
+Ch.app.focusable(view: View, v:Boolean)
+Ch.app.focusable(view: View, v:Number)
+Ch.app.focusable(view: View, v:Any)
+```
+View에 focusable 처리
+```kt
+Ch.prop.focusable(view, true)
+```
+
+### Ch.app.focusableInTouchMode()
+```kt
+Ch.app.focusableInTouchMode(view: View, v:Boolean)
+```
+View에 FocusableInTouchMode 처리
+```kt
+Ch.prop.focusableInTouchMode(view, true)
+```
+
+### Ch.app.focus()
+```kt
+Ch.app.focus(view: View, v:Boolean)
+```
+View에 focus 처리
+```kt
+Ch.prop.focus(view, true)
+```
+
+### Ch.app.textChanged()
+```kt
+Ch.app.textChanged(view: EditText, v:Ch.OnTextChanged)
+```
+View에 TextChangedListener 처리
+```kt
+val textChanged = object: Ch.OnTextChanged(){
+    override fun onChanged(view: EditText, s:CharSequence, start:Int, before:Int, count:Int){
+        val v = "$s"
+        ...
+    }
+}
+Ch.prop.textChanged(view, textChanged)
+```
