@@ -105,3 +105,48 @@ val textChanged = object: Ch.OnTextChanged(){
 }
 Ch.prop.textChanged(view, textChanged)
 ```
+
+### Ch.prop.down()
+```kt
+Ch.prop.down(view: View, v:Ch.Touch)
+```
+View에 down 처리
+```kt
+val down = object:Ch.Touch{
+    override fun onTouch(e:MotionEvent):Boolean{
+        ... 
+        return true
+    }
+}
+Ch.prop.down(view, down)
+```
+
+### Ch.prop.up()
+```kt
+Ch.prop.up(view: View, v:Ch.Touch)
+```
+View에 up처리
+```kt
+val up = object:Ch.Touch{
+    override fun onTouch(e:MotionEvent):Boolean{
+        ... 
+        return true
+    }
+}
+Ch.prop.down(view, up)
+```
+
+### Ch.prop.move()
+```kt
+Ch.prop.move(view: View, v:Ch.Touch)
+```
+View에 move처리
+```kt
+val move = object:Ch.Touch{
+    override fun onTouch(e:MotionEvent):Boolean{
+        ... 
+        return true
+    }
+}
+Ch.prop.move(view, move)
+```
