@@ -19,9 +19,45 @@
 
 ### Ch.app.click()
 ```kt
-Ch.app.click(view: View, v:Any)
+Ch.app.click(view: View, v:OnClickListener)
 ```
 View에 클릭 리스너 처리
 ```kt
-Ch.prop.click(View, View.OnClickListener { ... })
+Ch.prop.click(view, View.OnClickListener { ... })
+```
+
+### Ch.app.longClick()
+```kt
+Ch.app.longClick(view: View, v:OnLongClickListener)
+```
+View에 롱 클릭 리스너 처리
+```kt
+Ch.prop.longClick(view, View.OnLongClickListener{ ... })
+```
+
+### Ch.app.clickable()
+```kt
+Ch.app.clickable(view: View, v:Boolean)
+```
+View에 clickable 처리
+```kt
+Ch.prop.clickable(view, true)
+```
+
+### Ch.app.longClickable()
+```kt
+Ch.app.longClickable(view: View, v:Boolean)
+```
+View에 LongClickable 처리
+```kt
+Ch.prop.longClickable(view, true)
+```
+
+### Ch.app.focusChange()
+```kt
+Ch.app.focusChange(view: EditText, v:OnFocusChangeListener)
+```
+View에 OnFocusChangeListener 처리
+```kt
+Ch.prop.focusChange(view, View.OnFocusChangeListener{ ... })
 ```
