@@ -339,8 +339,73 @@ Ch.prop.text.textAlignment(view: TextView, v: String)
 /* "center", "gravity", "inherit", "textend", 
 "viewstart", "viewend", "viewstart" */
 ```
-Textview에 textAlignment(+) 설정
+Textview에 textAlignment 설정
 ```kt
 Ch.prop.text.textAlignment(v, View.TEXT_ALIGNMENT_CENTER) 
 Ch.prop.text.textAlignment(v, "viewstart") 
+```
+
+
+### Ch.prop.text.hint()
+```kt
+Ch.prop.text.hint(view: TextView, v: String)
+```
+Textview에 hint설정
+```kt
+Ch.prop.text.hint(v, "hint") 
+```
+
+### Ch.prop.text.maxLines()
+```kt
+Ch.prop.text.maxLines(view: TextView, v: Number)
+```
+Textview에 maxLines설정
+```kt
+Ch.prop.text.maxLines(v, 2) 
+```
+
+### Ch.prop.text.maxLength()
+```kt
+Ch.prop.text.maxLength(view: TextView, v: Number)
+```
+Textview에 maxLength(InputFilter) 설정
+```kt
+Ch.prop.text.maxLength(v, 100) 
+```
+
+### Ch.prop.text.allCaps()
+```kt
+Ch.prop.text.allCaps(view: TextView, v: Boolean)
+```
+Textview에 allCaps(모두 대문자로) 설정
+```kt
+Ch.prop.text.allCaps(v, true) 
+```
+
+### Ch.prop.text.fontFamily()
+### Ch.prop.text.font()
+```kt
+Ch.prop.text.fontFamily(view: TextView, resID: Number)
+Ch.prop.text.font(view: TextView, resID: Number)
+
+Ch.prop.text.fontFamily(view: TextView, v: String)
+Ch.prop.text.font(view: TextView, v: String)
+```
+Textview에 fontFamily 설정
+```kt
+//XML file saved at res/font/lobster.xml:
+<?xml version="1.0" encoding="utf-8"?>
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font
+        android:fontStyle="normal"
+        android:fontWeight="400"
+        android:font="@font/lobster_regular" />
+    <font
+        android:fontStyle="italic"
+        android:fontWeight="400"
+        android:font="@font/lobster_italic" />
+</font-family>
+```
+```kt
+Ch.prop.text.fontFamily(v, "lobster") 
 ```
