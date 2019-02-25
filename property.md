@@ -408,6 +408,7 @@ Textview에 fontFamily 설정
 ```
 ```kt
 Ch.prop.text.fontFamily(v, "lobster") 
+[font-resource guide](https://developer.android.com/guide/topics/resources/font-resource)
 ```
 
 ### Ch.prop.text.inputType()
