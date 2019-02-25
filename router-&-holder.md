@@ -9,10 +9,10 @@
 * [jump()](https://github.com/ChelaFramework/kotlin/wiki/router#jump)
 
 
-## ChRouter<T>(class)
-### Ch.router(private val base: ChHolderBase<T>):ChRouter<T>
+## ChRouter`<`T`>`(class)
+### Ch.router(private val base: ChHolderBase`<`T`>`):ChRouter`<`T`>`
 ```kt
-Ch.router(private val base: ChHolderBase<T>
+Ch.router(private val base: ChHolderBase`<`T`>`
 ```
 * Hoder들의 router처리기
 * [생성자]
