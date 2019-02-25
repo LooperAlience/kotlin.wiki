@@ -485,3 +485,16 @@ View에 visibility설정
 Ch.prop.view.visibility(view, false)
 Ch.prop.view.visibility(view, View.GONE)
 ```
+### Ch.prop.view.background()
+```kt
+Ch.prop.view.background(view: View, resID:Int)
+Ch.prop.view.background(view: View, v:Drawable)
+Ch.prop.view.background(view: View, v:Bitmap)
+Ch.prop.view.background(view: View, v:String)
+// "#RRGGBB", "#AARRGGBB"
+// ResString
+```
+View에 background설정
+```kt
+Ch.prop.view.background(view, false)
+```
