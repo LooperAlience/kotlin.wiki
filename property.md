@@ -315,11 +315,10 @@ Ch.prop.text.lineSpacing(v, 2) //+2
 ### Ch.prop.text.textColor()
 ```kt
 Ch.prop.text.textColor(view: TextView, v: colorString)
-/*
-Supported formats are: #RRGGBB, #AARRGGBB, red, blue, green, black, white, gray, 
+
+/* Supported formats are: #RRGGBB, #AARRGGBB, red, blue, green, black, white, gray, 
 cyan, magenta, yellow, lightgray, darkgray, grey, lightgrey, darkgrey, aqua, fuchsia, 
-lime, maroon, navy, olive, purple, silver, and teal.
-*/
+lime, maroon, navy, olive, purple, silver, and teal. */
 ```
 Textview에 textColor(colorString) 설정
 ```kt
@@ -330,16 +329,13 @@ Ch.prop.text.textColor(v, '#RRGGBB')
 ### Ch.prop.text.textAlignment()
 ```kt
 Ch.prop.text.textAlignment(view: TextView, v: int)
-/*
-int: Value is TEXT_ALIGNMENT_INHERIT, TEXT_ALIGNMENT_GRAVITY, TEXT_ALIGNMENT_CENTER, 
+/* int: Value is TEXT_ALIGNMENT_INHERIT, TEXT_ALIGNMENT_GRAVITY, TEXT_ALIGNMENT_CENTER, 
 TEXT_ALIGNMENT_TEXT_START, TEXT_ALIGNMENT_TEXT_END, 
-TEXT_ALIGNMENT_VIEW_START or TEXT_ALIGNMENT_VIEW_END.
-*/
+TEXT_ALIGNMENT_VIEW_START or TEXT_ALIGNMENT_VIEW_END. */
+
 Ch.prop.text.textAlignment(view: TextView, v: String)
-/*
-String: Value is "center", "gravity", "inherit", "textend",
-"viewstart", "viewend", "viewstart"
-*/
+/* String: Value is "center", "gravity", "inherit", "textend",
+"viewstart", "viewend", "viewstart" */
 ```
 Textview에 textAlignment(+) 설정
 ```kt
