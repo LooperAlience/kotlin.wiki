@@ -1,6 +1,23 @@
 ### App.looper[목차]
 ## ChLooper
 * [App.looper()](https://github.com/ChelaFramework/kotlin/wiki/looper#applooper)
+## ChItem
+* [stop()](https://github.com/ChelaFramework/kotlin/wiki/looper#stop)
+* [pause()](https://github.com/ChelaFramework/kotlin/wiki/looper#pause)
+* [resume()](https://github.com/ChelaFramework/kotlin/wiki/looper#resume)
+* [linear()](https://github.com/ChelaFramework/kotlin/wiki/looper#linear)
+* [backIn()](https://github.com/ChelaFramework/kotlin/wiki/looper#backIn)
+* [backOut()](https://github.com/ChelaFramework/kotlin/wiki/looper#backOut)
+* [backInOut()](https://github.com/ChelaFramework/kotlin/wiki/looper#backInOut)
+* [sineIn()](https://github.com/ChelaFramework/kotlin/wiki/looper#sineIn)
+* [sineOut()](https://github.com/ChelaFramework/kotlin/wiki/looper#sineOut)
+* [sineInOut()](https://github.com/ChelaFramework/kotlin/wiki/looper#sineInOut)
+* [circleIn()](https://github.com/ChelaFramework/kotlin/wiki/looper#circleIn)
+* [circleOut()](https://github.com/ChelaFramework/kotlin/wiki/looper#circleOut)
+* [circleInOut()](https://github.com/ChelaFramework/kotlin/wiki/looper#circleInOut)
+* [quadraticIn()](https://github.com/ChelaFramework/kotlin/wiki/looper#quadraticIn)
+* [quadraticOut()](https://github.com/ChelaFramework/kotlin/wiki/looper#quadraticOut)
+* [bounceOut()](https://github.com/ChelaFramework/kotlin/wiki/looper#bounceOut)
 
 ## ChLooper
 ### App.looper()
