@@ -322,3 +322,16 @@ Textview에 textColor(colorString) 설정
 Ch.prop.text.textColor(v, 'red')
 Ch.prop.text.textColor(v, '#RRGGBB') 
 ```
+
+### Ch.prop.text.textAlignment()
+```kt
+Ch.prop.text.textAlignment(view: TextView, v: int)
+int: Value is TEXT_ALIGNMENT_INHERIT, TEXT_ALIGNMENT_GRAVITY, TEXT_ALIGNMENT_CENTER, TEXT_ALIGNMENT_TEXT_START, TEXT_ALIGNMENT_TEXT_END, TEXT_ALIGNMENT_VIEW_START or TEXT_ALIGNMENT_VIEW_END.
+Ch.prop.text.textAlignment(view: TextView, v: String)
+String: Value is "center", "gravity", "inherit", "textend", "viewstart", "viewend", "viewstart"
+```
+Textview에 textAlignment(+) 설정
+```kt
+Ch.prop.text.textAlignment(v, View.TEXT_ALIGNMENT_CENTER) 
+Ch.prop.text.textAlignment(v, "viewstart") 
+```
