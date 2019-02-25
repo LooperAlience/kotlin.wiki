@@ -9,6 +9,7 @@
 Ch.router(private val base: ChHolderBase<T>
 ```
 * Hoder들의 router처리기
+* [생성자]
 ```kt
 val framentBase = Ch.fragmentBase()
 val routerf = Ch.router(framentBase)
