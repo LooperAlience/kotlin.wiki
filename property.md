@@ -214,7 +214,7 @@ Ch.prop.image.image(imageView, ResourceID)
 ```kt
 Ch.prop.layout.width(view: View, v:Number)
 ```
-view에 width 설정
+view에 width(px) 설정
 ```kt
 Ch.prop.layout.width(v, 14.0.DptoPx)
 ```
@@ -223,7 +223,55 @@ Ch.prop.layout.width(v, 14.0.DptoPx)
 ```kt
 Ch.prop.layout.height(view: View, v:Number)
 ```
-view에 height설정
+view에 height(px) 설정
 ```kt
 Ch.prop.layout.height(v, 14.0.DptoPx)
+```
+
+
+### Ch.prop.layout.margin()
+```kt
+Ch.prop.layout.margin(view: View, v:String)
+Ch.prop.layout.margin(view: View, v:List<Int>)
+```
+view에 margin(px) 설정
+```kt
+Ch.prop.layout.margin(v, "14 20 14 30") //left, top, right, bottom
+Ch.prop.layout.margin(v, listOf(14, 20, 14 30)) //left, top, right, bottom
+```
+
+### Ch.prop.layout.marginStart()
+```kt
+Ch.prop.layout.marginStart(view: View, v:Number)
+```
+view에 marginStart(marginLeft)(px) 설정
+```kt
+Ch.prop.layout.marginStart(v, 14) 
+```
+
+### Ch.prop.layout.marginEnd()
+```kt
+Ch.prop.layout.marginEnd(view: View, v:Number)
+```
+view에 marginEnd(marginRight)(px) 설정
+```kt
+Ch.prop.layout.marginEnd(v, 14) 
+```
+
+### Ch.prop.layout.marginTop()
+```kt
+Ch.prop.layout.marginTop(view: View, v:Number)
+```
+view에 marginTop(px) 설정
+```kt
+Ch.prop.layout.marginTop(v, 14) 
+```
+
+### Ch.prop.layout.marginBottom()
+```kt
+Ch.prop.layout.marginBottom(view: View, v:Number)
+```
+view에 marginBottom(px) 설정
+```kt
+Ch.prop.layout.marginBottom(v, 14) 
 ```
