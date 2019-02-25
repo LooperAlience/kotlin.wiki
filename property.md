@@ -111,6 +111,7 @@ Ch.prop.event.focusable(view: View, v:Number)
 Ch.prop.event.focusable(view: View, v:Any)
 ```
 * View에 focusable 처리
+* VERSION : Build.VERSION_CODES.O 이상
 ```kt
 Ch.prop.event.focusable(view, true)
 ```
@@ -120,6 +121,7 @@ Ch.prop.event.focusable(view, true)
 Ch.prop.event.focusableInTouchMode(view: View, v:Boolean)
 ```
 * View에 FocusableInTouchMode 처리
+* VERSION : Build.VERSION_CODES.O 이상
 ```kt
 Ch.prop.event.focusableInTouchMode(view, true)
 ```
