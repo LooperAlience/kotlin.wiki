@@ -539,3 +539,87 @@ Ch.prop.view.z(view: View, v: Number)
 ```kt
 Ch.prop.view.z(view, 14) 
 ```
+
+### Ch.prop.view.scaleX()
+```kt
+Ch.prop.view.scaleX(view: View, v: Number)
+```
+* View에 scaleX 설정(배율)
+```kt
+Ch.prop.view.scaleX(view, 1.2) 
+```
+
+### Ch.prop.view.scaleY()
+```kt
+Ch.prop.view.scaleY(view: View, v: Number)
+```
+* View에 scaleY 설정(배율)
+```kt
+Ch.prop.view.scaleY(view, 1.2) 
+```
+
+### Ch.prop.view.rotation()
+```kt
+Ch.prop.view.rotation(view: View, v: Number)
+```
+* View에 rotation설정(degrees)
+```kt
+Ch.prop.view.rotation(view, 30.5) 
+Ch.prop.view.rotation(view, 180) 
+```
+
+### Ch.prop.view.alpha()
+```kt
+Ch.prop.view.alpha(view: View, v: Number)
+```
+* View에 alpha설정(0~1)
+```kt
+Ch.prop.view.alpha(view, 0.5) 
+```
+
+### Ch.prop.view.paddingStart()
+```kt
+Ch.prop.view.paddingStart(view: View, v: Number)
+```
+* View에 paddingStart설정(left, px)
+```kt
+Ch.prop.view.paddingStart(view, 14) 
+```
+
+### Ch.prop.view.paddingEnd()
+```kt
+Ch.prop.view.paddingEnd(view: View, v: Number)
+```
+* View에 paddingEnd설정(right, px)
+```kt
+Ch.prop.view.paddingEnd(view, 14) 
+```
+
+### Ch.prop.view.paddingTop()
+```kt
+Ch.prop.view.paddingTop(view: View, v: Number)
+```
+* View에 paddingTop설정(top, px)
+```kt
+Ch.prop.view.paddingTop(view, 14) 
+```
+
+
+### Ch.prop.view.paddingBottom()
+```kt
+Ch.prop.view.paddingBottom(view: View, v: Number)
+```
+* View에 paddingBottom설정(bottom, px)
+```kt
+Ch.prop.view.paddingBottom(view, 14) 
+```
+
+
+### Ch.prop.view.padding()
+```kt
+Ch.prop.view.padding(view: View, v: String)
+```
+* View에 padding설정(px)
+```kt
+Ch.prop.view.padding(v, "14 20 14 30") //left, top, right, bottom
+```
