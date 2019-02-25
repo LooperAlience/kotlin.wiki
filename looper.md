@@ -26,8 +26,14 @@ App.looper{
     time = 700
     ended = {App.router.unlockPush()}
     block = {
-        vm.title.resumeAnimation(it)
+        vm.title.resumeAnimation(it) //it은 ChItem
         renderSync()
     }
 }
+```
+
+## ChItem(class)
+### stop()
+```kt
+stop()
 ```
