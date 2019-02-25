@@ -443,7 +443,7 @@ Ch.prop.text.inputType(view: TextView, v: String)
 "textvisiblepassword", "textwebedittext", "textwebemailaddress", 
 "textwebpassword", "time" */
 ```
-Textview에 inputType(InputFilter) 설정
+Textview에 inputType 설정
 [InputType reference](https://developer.android.com/reference/android/text/InputType)
 
 ```kt
