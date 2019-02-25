@@ -17,13 +17,13 @@ App.looper(block:ItemDSL.()->Unit):Sequence
 * Return값 : Sequence(연산자 +나 next 메서드로 여러 개의 looper를 이을 수 있음. looper가 종료 후 다음 looper가 실행됨)
 ```kt
 App.looper{
-    time = vm.time
+    time = 500
     block = {
         vm.resumeAnimation(it)
         renderSync()
     }
 } + {
-    time = vm.title.time0
+    time = 700
     ended = {App.router.unlockPush()}
     block = {
         vm.title.resumeAnimation(it)
