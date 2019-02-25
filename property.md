@@ -485,6 +485,7 @@ View에 visibility설정
 Ch.prop.view.visibility(view, false)
 Ch.prop.view.visibility(view, View.GONE)
 ```
+
 ### Ch.prop.view.background()
 ```kt
 Ch.prop.view.background(view: View, resID:Int)
@@ -492,9 +493,49 @@ Ch.prop.view.background(view: View, v:Drawable)
 Ch.prop.view.background(view: View, v:Bitmap)
 Ch.prop.view.background(view: View, v:String)
 // "#RRGGBB", "#AARRGGBB"
-// ResString
+// 리소스 이름(문자열)
 ```
 View에 background설정
 ```kt
-Ch.prop.view.background(view, false)
+Ch.prop.view.background(view, "background") //리소스 이름(문자열)
+Ch.prop.view.background(view, R.drawable.background)
+Ch.prop.view.background(view, "#00ff00")
+```
+
+### Ch.prop.view.shadow()
+```kt
+Ch.prop.view.shadow(view: View, v: Number)
+```
+View에 shadow(elevation) 설정(px)
+VERSION : Build.VERSION_CODES.LOLLIPOP 이상
+```kt
+Ch.prop.view.shadow(view, 14) 
+```
+
+### Ch.prop.view.x()
+```kt
+Ch.prop.view.x(view: View, v: Number)
+```
+View에 x(translationX) 설정(px)
+```kt
+Ch.prop.view.x(view, 14) 
+```
+
+### Ch.prop.view.y()
+```kt
+Ch.prop.view.y(view: View, v: Number)
+```
+View에 y(translationY) 설정(px)
+```kt
+Ch.prop.view.y(view, 14) 
+```
+
+### Ch.prop.view.z()
+```kt
+Ch.prop.view.z(view: View, v: Number)
+```
+View에 z(translationZ) 설정(px)
+VERSION : Build.VERSION_CODES.LOLLIPOP 이상
+```kt
+Ch.prop.view.z(view, 14) 
 ```
