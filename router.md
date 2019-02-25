@@ -52,8 +52,9 @@ App.router.unlockPop()
 ```kt
 push(holder: ChHolder<T>, isAutoUnlock:Boolean = true)
 ```
-* router에 holder를 push하고 holder를 Resume 시킴
-
+* router에 타겟 holder를 push한다(보이게 한다) 
+* 타겟 holder를 Resume 시키고, 원래 있던 holder는 pause시킴
+* isAutoUnlock이 false이면 unlockPush를 하지 않는 이상 push가 실행되지 않는다.
 ```kt
 object Main : ChHolder<View>(){
     private val main = MainVM
@@ -68,3 +69,22 @@ App.router.push(Main, false)
 ```
 
 
+### pop()
+```kt
+pop(isAutoUnlock:Boolean = true):Int
+```
+* router에 holder를 pop함(맨 위에 있는 holder를 사라지게 함) 
+* 보여질 holder는 Resume 시킴
+* isAutoUnlock이 false이면 unlockPop를 하지 않는 이상 pop이 실행되지 않는다.
+```kt
+router.pop()
+```
+
+### jump()
+```kt
+jump(holder: ChHolder<T>)
+```
+* router에 holder를 jump함(타겟 holder이 보일 때까지 나머지 holder를 사라지게 함(pop함))
+```kt
+router.jump(holder)
+```
