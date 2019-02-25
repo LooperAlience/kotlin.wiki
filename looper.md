@@ -80,3 +80,147 @@ override fun resumeAnimation(it: ChItem) {
 }
 ```
 
+### backIn()
+```kt
+backIn(from: Double, to: Double): Double
+```
+* 실행 ease backIn
+```kt
+override fun resumeAnimation(it: ChItem) {
+    y = it.backIn(Ch.window.height.toDouble(), 0.0)
+    alpha = it.backIn(0.0, 1.0)
+}
+```
+
+### backOut()
+```kt
+backOut(from: Double, to: Double): Double
+```
+* 실행 ease backOut
+```kt
+override fun resumeAnimation(it: ChItem) {
+    y = it.backOut(Ch.window.height.toDouble(), 0.0)
+    alpha = it.backOut(0.0, 1.0)
+}
+```
+
+### backInOut()
+```kt
+backInOut(from: Double, to: Double): Double
+```
+* 실행 ease backInOut
+```kt
+override fun resumeAnimation(it: ChItem) {
+    y = it.backInOut(Ch.window.height.toDouble(), 0.0)
+    alpha = it.backInOut(0.0, 1.0)
+}
+```
+
+### sineIn()
+```kt
+sineIn(from: Double, to: Double): Double
+```
+* 실행 ease sineIn
+```kt
+override fun resumeAnimation(it: ChItem) {
+    y = it.sineIn(Ch.window.height.toDouble(), 0.0)
+    alpha = it.sineIn(0.0, 1.0)
+}
+```
+
+### sineOut()
+```kt
+sineOut(from: Double, to: Double): Double
+```
+* 실행 ease sineOut
+```kt
+override fun resumeAnimation(it: ChItem) {
+    y = it.sineOut(Ch.window.height.toDouble(), 0.0)
+    alpha = it.sineOut(0.0, 1.0)
+}
+```
+
+### sineInOut()
+```kt
+sineInOut(from: Double, to: Double): Double
+```
+* 실행 ease sineInOut
+```kt
+override fun resumeAnimation(it: ChItem) {
+    y = it.sineInOut(Ch.window.height.toDouble(), 0.0)
+    alpha = it.sineInOut(0.0, 1.0)
+}
+```
+
+### circleIn()
+```kt
+circleIn(from: Double, to: Double): Double
+```
+* 실행 ease circleIn
+```kt
+override fun resumeAnimation(it: ChItem) {
+    y = it.circleIn(Ch.window.height.toDouble(), 0.0)
+    alpha = it.circleIn(0.0, 1.0)
+}
+```
+
+### circleOut()
+```kt
+circleOut(from: Double, to: Double): Double
+```
+* 실행 ease circleOut
+```kt
+override fun resumeAnimation(it: ChItem) {
+    y = it.circleOut(Ch.window.height.toDouble(), 0.0)
+    alpha = it.circleOut(0.0, 1.0)
+}
+```
+
+### circleInOut()
+```kt
+circleInOut(from: Double, to: Double): Double
+```
+* 실행 ease circleInOut
+```kt
+override fun resumeAnimation(it: ChItem) {
+    y = it.circleInOut(Ch.window.height.toDouble(), 0.0)
+    alpha = it.circleInOut(0.0, 1.0)
+}
+```
+
+### quadraticIn()
+```kt
+quadraticIn(from: Double, to: Double): Double
+```
+* 실행 ease quadraticIn
+```kt
+override fun resumeAnimation(it: ChItem) {
+    y = it.quadraticIn(Ch.window.height.toDouble(), 0.0)
+    alpha = it.quadraticIn(0.0, 1.0)
+}
+```
+
+### quadraticOut()
+```kt
+quadraticOut(from: Double, to: Double): Double
+```
+* 실행 ease quadraticOut
+```kt
+override fun resumeAnimation(it: ChItem) {
+    y = it.quadraticOut(Ch.window.height.toDouble(), 0.0)
+    alpha = it.quadraticOut(0.0, 1.0)
+}
+```
+
+### bounceOut()
+```kt
+linear(from: Double, to: Double): Double
+```
+* 실행 ease bounceOut
+```kt
+override fun resumeAnimation(it: ChItem) {
+    y = it.bounceOut(Ch.window.height.toDouble(), 0.0)
+    alpha = it.bounceOut(0.0, 1.0)
+}
+```
+
