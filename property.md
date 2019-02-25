@@ -275,3 +275,50 @@ view에 marginBottom(px) 설정
 ```kt
 Ch.prop.layout.marginBottom(v, 14) 
 ```
+
+### Ch.prop.text.text()
+```kt
+Ch.prop.text.text(view: TextView, v:String)
+```
+Textview에 text 설정
+```kt
+Ch.prop.text.text(v, "str") 
+```
+
+### Ch.prop.text.textSize()
+```kt
+Ch.prop.text.textSize(view: TextView, v: Number)
+```
+Textview에 textSize(px) 설정
+```kt
+Ch.prop.text.textSize(v, 20) 
+```
+
+### Ch.prop.text.textScaleX()
+```kt
+Ch.prop.text.textScaleX(view: TextView, v: Number)
+```
+Textview에 textScaleX(%) 설정
+```kt
+Ch.prop.text.textScaleX(v, 1.2) 
+```
+
+### Ch.prop.text.lineSpacing()
+```kt
+Ch.prop.text.lineSpacing(view: TextView, v: Number)
+```
+Textview에 lineSpacing(+) 설정
+```kt
+Ch.prop.text.lineSpacing(v, 2) //+2
+```
+
+### Ch.prop.text.textColor()
+```kt
+Ch.prop.text.textColor(view: TextView, v: colorString)
+Supported formats are: #RRGGBB, #AARRGGBB, red, blue, green, black, white, gray, cyan, magenta, yellow, lightgray, darkgray, grey, lightgrey, darkgrey, aqua, fuchsia, lime, maroon, navy, olive, purple, silver, and teal.
+```
+Textview에 textColor(colorString) 설정
+```kt
+Ch.prop.text.textColor(v, 'red')
+Ch.prop.text.textColor(v, '#RRGGBB') 
+```
