@@ -14,7 +14,7 @@ App.looper(block:ItemDSL.()->Unit):Sequence
 * block((ChItem)->Unit)) : 실행할 내용
 * ended((ChItem)->Unit)) : 종료후 실행할 내용
 * isInfinity(Boolean) : 계속 루프하는지 여부
-* Return값 : Sequence(연산자 +로 여러개의 루퍼를 이을 수 있음)
+* Return값 : Sequence(연산자 +나 next 메서드로 여러개의 looper를 이을 수 있음)
 ```kt
 App.looper{
     time = vm.time
