@@ -63,7 +63,7 @@
 ```kt
 Ch.prop.event.click(view: View, v:OnClickListener)
 ```
-View에 클릭 리스너 처리
+* View에 클릭 리스너 처리
 ```kt
 Ch.prop.event.click(view, View.OnClickListener { ... })
 ```
@@ -72,7 +72,7 @@ Ch.prop.event.click(view, View.OnClickListener { ... })
 ```kt
 Ch.prop.event.longClick(view: View, v:OnLongClickListener)
 ```
-View에 롱 클릭 리스너 처리
+* View에 롱 클릭 리스너 처리
 ```kt
 Ch.prop.event.longClick(view, View.OnLongClickListener{ ... })
 ```
@@ -81,7 +81,7 @@ Ch.prop.event.longClick(view, View.OnLongClickListener{ ... })
 ```kt
 Ch.prop.event.clickable(view: View, v:Boolean)
 ```
-View에 clickable 처리
+* View에 clickable 처리
 ```kt
 Ch.prop.event.clickable(view, true)
 ```
@@ -90,7 +90,7 @@ Ch.prop.event.clickable(view, true)
 ```kt
 Ch.prop.event.longClickable(view: View, v:Boolean)
 ```
-View에 LongClickable 처리
+* View에 LongClickable 처리
 ```kt
 Ch.prop.event.longClickable(view, true)
 ```
@@ -99,7 +99,7 @@ Ch.prop.event.longClickable(view, true)
 ```kt
 Ch.prop.event.focusChange(view: EditText, v:OnFocusChangeListener)
 ```
-View에 OnFocusChangeListener 처리
+* View에 OnFocusChangeListener 처리
 ```kt
 Ch.prop.event.focusChange(view, View.OnFocusChangeListener{ ... })
 ```
@@ -110,7 +110,7 @@ Ch.prop.event.focusable(view: View, v:Boolean)
 Ch.prop.event.focusable(view: View, v:Number)
 Ch.prop.event.focusable(view: View, v:Any)
 ```
-View에 focusable 처리
+* View에 focusable 처리
 ```kt
 Ch.prop.event.focusable(view, true)
 ```
@@ -119,7 +119,7 @@ Ch.prop.event.focusable(view, true)
 ```kt
 Ch.prop.event.focusableInTouchMode(view: View, v:Boolean)
 ```
-View에 FocusableInTouchMode 처리
+* View에 FocusableInTouchMode 처리
 ```kt
 Ch.prop.event.focusableInTouchMode(view, true)
 ```
@@ -128,7 +128,7 @@ Ch.prop.event.focusableInTouchMode(view, true)
 ```kt
 Ch.prop.event.focus(view: View, v:Boolean)
 ```
-View에 focus 처리
+* View에 focus 처리
 ```kt
 Ch.prop.event.focus(view, true)
 ```
@@ -137,7 +137,7 @@ Ch.prop.event.focus(view, true)
 ```kt
 Ch.prop.event.textChanged(view: EditText, v:Ch.OnTextChanged)
 ```
-View에 TextChangedListener 처리
+* View에 TextChangedListener 처리
 ```kt
 val textChanged = object: Ch.OnTextChanged(){
     override fun onChanged(view: EditText, s:CharSequence, start:Int, before:Int, count:Int){
@@ -152,7 +152,7 @@ Ch.prop.event.textChanged(view, textChanged)
 ```kt
 Ch.prop.event.down(view: View, v:Ch.Touch)
 ```
-View에 down 처리
+* View에 down 처리
 ```kt
 val down = object:Ch.Touch{
     override fun onTouch(e:MotionEvent):Boolean{
@@ -167,7 +167,7 @@ Ch.prop.event.down(view, down)
 ```kt
 Ch.prop.event.up(view: View, v:Ch.Touch)
 ```
-View에 up처리
+* View에 up처리
 ```kt
 val up = object:Ch.Touch{
     override fun onTouch(e:MotionEvent):Boolean{
@@ -182,7 +182,7 @@ Ch.prop.event.down(view, up)
 ```kt
 Ch.prop.event.move(view: View, v:Ch.Touch)
 ```
-View에 move처리
+* View에 move처리
 ```kt
 val move = object:Ch.Touch{
     override fun onTouch(e:MotionEvent):Boolean{
@@ -203,7 +203,7 @@ Ch.prop.image.image(view: View, v:String) // Drawable name
 Ch.prop.image.image(view: View, v:Drawable) // Drawable
 Ch.prop.image.image(view: View, v:Bitmap) // Bitmap
 ```
-ImageView에 image 설정
+* ImageView에 image 설정
 ```kt
 Ch.prop.image.image(imageView, ResourceID)
 ```
@@ -214,7 +214,7 @@ Ch.prop.image.image(imageView, ResourceID)
 ```kt
 Ch.prop.layout.width(view: View, v:Number)
 ```
-view에 width(px) 설정
+* view에 width(px) 설정
 ```kt
 Ch.prop.layout.width(v, 14.0.DptoPx)
 ```
@@ -223,7 +223,7 @@ Ch.prop.layout.width(v, 14.0.DptoPx)
 ```kt
 Ch.prop.layout.height(view: View, v:Number)
 ```
-view에 height(px) 설정
+* view에 height(px) 설정
 ```kt
 Ch.prop.layout.height(v, 14.0.DptoPx)
 ```
@@ -234,7 +234,7 @@ Ch.prop.layout.height(v, 14.0.DptoPx)
 Ch.prop.layout.margin(view: View, v:String)
 Ch.prop.layout.margin(view: View, v:List<Int>)
 ```
-view에 margin(px) 설정
+* view에 margin(px) 설정
 ```kt
 Ch.prop.layout.margin(v, "14 20 14 30") //left, top, right, bottom
 Ch.prop.layout.margin(v, listOf(14, 20, 14 30)) //left, top, right, bottom
@@ -244,7 +244,7 @@ Ch.prop.layout.margin(v, listOf(14, 20, 14 30)) //left, top, right, bottom
 ```kt
 Ch.prop.layout.marginStart(view: View, v:Number)
 ```
-view에 marginStart(marginLeft)(px) 설정
+* view에 marginStart(marginLeft)(px) 설정
 ```kt
 Ch.prop.layout.marginStart(v, 14) 
 ```
@@ -253,7 +253,7 @@ Ch.prop.layout.marginStart(v, 14)
 ```kt
 Ch.prop.layout.marginEnd(view: View, v:Number)
 ```
-view에 marginEnd(marginRight)(px) 설정
+* view에 marginEnd(marginRight)(px) 설정
 ```kt
 Ch.prop.layout.marginEnd(v, 14) 
 ```
@@ -262,7 +262,7 @@ Ch.prop.layout.marginEnd(v, 14)
 ```kt
 Ch.prop.layout.marginTop(view: View, v:Number)
 ```
-view에 marginTop(px) 설정
+* view에 marginTop(px) 설정
 ```kt
 Ch.prop.layout.marginTop(v, 14) 
 ```
@@ -271,7 +271,7 @@ Ch.prop.layout.marginTop(v, 14)
 ```kt
 Ch.prop.layout.marginBottom(view: View, v:Number)
 ```
-view에 marginBottom(px) 설정
+* view에 marginBottom(px) 설정
 ```kt
 Ch.prop.layout.marginBottom(v, 14) 
 ```
@@ -280,7 +280,7 @@ Ch.prop.layout.marginBottom(v, 14)
 ```kt
 Ch.prop.text.text(view: TextView, v:String)
 ```
-Textview에 text 설정
+* Textview에 text 설정
 ```kt
 Ch.prop.text.text(v, "str") 
 ```
@@ -289,7 +289,7 @@ Ch.prop.text.text(v, "str")
 ```kt
 Ch.prop.text.textSize(view: TextView, v: Number)
 ```
-Textview에 textSize(px) 설정
+* Textview에 textSize(px) 설정
 ```kt
 Ch.prop.text.textSize(v, 20) 
 ```
@@ -298,7 +298,7 @@ Ch.prop.text.textSize(v, 20)
 ```kt
 Ch.prop.text.textScaleX(view: TextView, v: Number)
 ```
-Textview에 textScaleX(%) 설정
+* Textview에 textScaleX(%) 설정
 ```kt
 Ch.prop.text.textScaleX(v, 1.2) 
 ```
@@ -307,7 +307,7 @@ Ch.prop.text.textScaleX(v, 1.2)
 ```kt
 Ch.prop.text.lineSpacing(view: TextView, v: Number)
 ```
-Textview에 lineSpacing(+) 설정
+* Textview에 lineSpacing(+) 설정
 ```kt
 Ch.prop.text.lineSpacing(v, 2) //+2
 ```
@@ -321,7 +321,7 @@ red, blue, green, black, white, gray, cyan, magenta, yellow, lightgray,
 darkgray, grey, lightgrey, darkgrey, aqua, fuchsia, 
 lime, maroon, navy, olive, purple, silver, and teal. */
 ```
-Textview에 textColor(colorString) 설정
+* Textview에 textColor(colorString) 설정
 ```kt
 Ch.prop.text.textColor(v, 'red')
 Ch.prop.text.textColor(v, '#RRGGBB') 
@@ -339,7 +339,7 @@ Ch.prop.text.textAlignment(view: TextView, v: String)
 /* "center", "gravity", "inherit", "textend", 
 "viewstart", "viewend", "viewstart" */
 ```
-Textview에 textAlignment 설정
+* Textview에 textAlignment 설정
 ```kt
 Ch.prop.text.textAlignment(v, View.TEXT_ALIGNMENT_CENTER) 
 Ch.prop.text.textAlignment(v, "viewstart") 
@@ -350,7 +350,7 @@ Ch.prop.text.textAlignment(v, "viewstart")
 ```kt
 Ch.prop.text.hint(view: TextView, v: String)
 ```
-Textview에 hint설정
+* Textview에 hint설정
 ```kt
 Ch.prop.text.hint(v, "hint") 
 ```
@@ -359,7 +359,7 @@ Ch.prop.text.hint(v, "hint")
 ```kt
 Ch.prop.text.maxLines(view: TextView, v: Number)
 ```
-Textview에 maxLines설정
+* Textview에 maxLines설정
 ```kt
 Ch.prop.text.maxLines(v, 2) 
 ```
@@ -368,7 +368,7 @@ Ch.prop.text.maxLines(v, 2)
 ```kt
 Ch.prop.text.maxLength(view: TextView, v: Number)
 ```
-Textview에 maxLength(InputFilter) 설정
+* Textview에 maxLength(InputFilter) 설정
 ```kt
 Ch.prop.text.maxLength(v, 100) 
 ```
@@ -377,7 +377,7 @@ Ch.prop.text.maxLength(v, 100)
 ```kt
 Ch.prop.text.allCaps(view: TextView, v: Boolean)
 ```
-Textview에 allCaps(모두 대문자로) 설정
+* Textview에 allCaps(모두 대문자로) 설정
 ```kt
 Ch.prop.text.allCaps(v, true) 
 ```
@@ -391,8 +391,8 @@ Ch.prop.text.font(view: TextView, resID: Number)
 Ch.prop.text.fontFamily(view: TextView, v: String)
 Ch.prop.text.font(view: TextView, v: String)
 ```
-Textview에 fontFamily 설정
-[font-resource guide](https://developer.android.com/guide/topics/resources/font-resource)
+* Textview에 fontFamily 설정
+* [font-resource guide](https://developer.android.com/guide/topics/resources/font-resource)
 ```kt
 //XML file saved at res/font/lobster.xml:
 <?xml version="1.0" encoding="utf-8"?>
@@ -444,8 +444,8 @@ Ch.prop.text.inputType(view: TextView, v: String)
 "textvisiblepassword", "textwebedittext", "textwebemailaddress", 
 "textwebpassword", "time" */
 ```
-Textview에 inputType 설정
-[InputType reference](https://developer.android.com/reference/android/text/InputType)
+* Textview에 inputType 설정
+* [InputType reference](https://developer.android.com/reference/android/text/InputType)
 
 ```kt
 Ch.prop.text.inputType(v, "number") 
@@ -458,7 +458,7 @@ Ch.prop.text.inputType(v, InputType.TYPE_CLASS_PHONE)
 ```kt
 Ch.prop.view.tag(view: View, v:String)
 ```
-View에 tag 설정
+* View에 tag 설정
 ```kt
 Ch.prop.view.tag(view, "tag")
 ```
@@ -467,7 +467,7 @@ Ch.prop.view.tag(view, "tag")
 ```kt
 Ch.prop.view.isEnabled(view: View, v:Boolean)
 ```
-View에 isEnabled설정
+* View에 isEnabled설정
 ```kt
 Ch.prop.view.isEnabled(view, false)
 ```
@@ -480,7 +480,7 @@ Ch.prop.view.visibility(view: View, v:Boolean)
 Ch.prop.view.visibility(view: View, v:visibilityInt)
 // View.VISIBLE, View.INVISIBLE, View.GONE
 ```
-View에 visibility설정
+* View에 visibility설정
 ```kt
 Ch.prop.view.visibility(view, false)
 Ch.prop.view.visibility(view, View.GONE)
@@ -495,7 +495,7 @@ Ch.prop.view.background(view: View, v:String)
 // "#RRGGBB", "#AARRGGBB"
 // 리소스 이름(문자열)
 ```
-View에 background설정
+* View에 background설정
 ```kt
 Ch.prop.view.background(view, "background") //리소스 이름(문자열)
 Ch.prop.view.background(view, R.drawable.background)
@@ -516,7 +516,7 @@ Ch.prop.view.shadow(view, 14)
 ```kt
 Ch.prop.view.x(view: View, v: Number)
 ```
-View에 x(translationX) 설정(px)
+* View에 x(translationX) 설정(px)
 ```kt
 Ch.prop.view.x(view, 14) 
 ```
@@ -525,7 +525,7 @@ Ch.prop.view.x(view, 14)
 ```kt
 Ch.prop.view.y(view: View, v: Number)
 ```
-View에 y(translationY) 설정(px)
+* View에 y(translationY) 설정(px)
 ```kt
 Ch.prop.view.y(view, 14) 
 ```
