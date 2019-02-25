@@ -411,7 +411,6 @@ Ch.prop.text.fontFamily(v, "lobster")
 ```
 
 ### Ch.prop.text.inputType()
-[InputType reference](https://developer.android.com/reference/android/text/InputType)
 ```kt
 Ch.prop.text.inputType(view: TextView, inputType: Int)
 /* InputType.TYPE_CLASS_DATETIME, InputType.TYPE_CLASS_NUMBER, 
@@ -445,6 +444,9 @@ Ch.prop.text.inputType(view: TextView, v: String)
 "textwebpassword", "time" */
 ```
 Textview에 inputType(InputFilter) 설정
+[InputType reference](https://developer.android.com/reference/android/text/InputType)
+
 ```kt
-Ch.prop.text.inputType(v, 100) 
+Ch.prop.text.inputType(v, "number") 
+Ch.prop.text.inputType(v, InputType.TYPE_CLASS_PHONE)
 ```
