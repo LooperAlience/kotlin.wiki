@@ -329,9 +329,9 @@ Ch.prop.text.textColor(v, '#RRGGBB')
 ### Ch.prop.text.textAlignment()
 ```kt
 Ch.prop.text.textAlignment(view: TextView, v: int)
-/* int: Value is TEXT_ALIGNMENT_INHERIT, TEXT_ALIGNMENT_GRAVITY, TEXT_ALIGNMENT_CENTER, 
-TEXT_ALIGNMENT_TEXT_START, TEXT_ALIGNMENT_TEXT_END, 
-TEXT_ALIGNMENT_VIEW_START or TEXT_ALIGNMENT_VIEW_END. */
+/* int: Value is View.TEXT_ALIGNMENT_INHERIT, View.TEXT_ALIGNMENT_GRAVITY, View.TEXT_ALIGNMENT_CENTER, 
+View.TEXT_ALIGNMENT_TEXT_START, View.TEXT_ALIGNMENT_TEXT_END, 
+View.TEXT_ALIGNMENT_VIEW_START or View.TEXT_ALIGNMENT_VIEW_END. */
 
 Ch.prop.text.textAlignment(view: TextView, v: String)
 /* String: Value is "center", "gravity", "inherit", "textend",
