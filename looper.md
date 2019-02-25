@@ -19,7 +19,7 @@ App.looper(block:ItemDSL.()->Unit):Sequence
 App.looper{
     time = 500
     block = {
-        vm.resumeAnimation(it)
+        vm.resumeAnimation(it) //it은 ChItem
         renderSync()
     }
 } + {
