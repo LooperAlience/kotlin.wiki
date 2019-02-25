@@ -392,6 +392,7 @@ Ch.prop.text.fontFamily(view: TextView, v: String)
 Ch.prop.text.font(view: TextView, v: String)
 ```
 Textview에 fontFamily 설정
+[font-resource guide](https://developer.android.com/guide/topics/resources/font-resource)
 ```kt
 //XML file saved at res/font/lobster.xml:
 <?xml version="1.0" encoding="utf-8"?>
@@ -408,7 +409,6 @@ Textview에 fontFamily 설정
 ```
 ```kt
 Ch.prop.text.fontFamily(v, "lobster") 
-[font-resource guide](https://developer.android.com/guide/topics/resources/font-resource)
 ```
 
 ### Ch.prop.text.inputType()
