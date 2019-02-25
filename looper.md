@@ -73,7 +73,7 @@ stop()
 ```kt
 linear(from: Double, to: Double): Double
 ```
-* 실행 ease linear
+* 실행 easing : linear
 ```kt
 override fun resumeAnimation(it: ChItem) {
     y = it.linear(Ch.window.height.toDouble(), 0.0)
@@ -85,7 +85,7 @@ override fun resumeAnimation(it: ChItem) {
 ```kt
 backIn(from: Double, to: Double): Double
 ```
-* 실행 ease backIn
+* 실행 easing : backIn
 ```kt
 override fun resumeAnimation(it: ChItem) {
     y = it.backIn(Ch.window.height.toDouble(), 0.0)
@@ -97,7 +97,7 @@ override fun resumeAnimation(it: ChItem) {
 ```kt
 backOut(from: Double, to: Double): Double
 ```
-* 실행 ease backOut
+* 실행 easing : backOut
 ```kt
 override fun resumeAnimation(it: ChItem) {
     y = it.backOut(Ch.window.height.toDouble(), 0.0)
@@ -109,7 +109,7 @@ override fun resumeAnimation(it: ChItem) {
 ```kt
 backInOut(from: Double, to: Double): Double
 ```
-* 실행 ease backInOut
+* 실행 easing : backInOut
 ```kt
 override fun resumeAnimation(it: ChItem) {
     y = it.backInOut(Ch.window.height.toDouble(), 0.0)
@@ -121,7 +121,7 @@ override fun resumeAnimation(it: ChItem) {
 ```kt
 sineIn(from: Double, to: Double): Double
 ```
-* 실행 ease sineIn
+* 실행 easing :  sineIn
 ```kt
 override fun resumeAnimation(it: ChItem) {
     y = it.sineIn(Ch.window.height.toDouble(), 0.0)
@@ -133,7 +133,7 @@ override fun resumeAnimation(it: ChItem) {
 ```kt
 sineOut(from: Double, to: Double): Double
 ```
-* 실행 ease sineOut
+* 실행 easing : sineOut
 ```kt
 override fun resumeAnimation(it: ChItem) {
     y = it.sineOut(Ch.window.height.toDouble(), 0.0)
@@ -145,7 +145,7 @@ override fun resumeAnimation(it: ChItem) {
 ```kt
 sineInOut(from: Double, to: Double): Double
 ```
-* 실행 ease sineInOut
+* 실행 easing : sineInOut
 ```kt
 override fun resumeAnimation(it: ChItem) {
     y = it.sineInOut(Ch.window.height.toDouble(), 0.0)
@@ -157,7 +157,7 @@ override fun resumeAnimation(it: ChItem) {
 ```kt
 circleIn(from: Double, to: Double): Double
 ```
-* 실행 ease circleIn
+* 실행 easing : circleIn
 ```kt
 override fun resumeAnimation(it: ChItem) {
     y = it.circleIn(Ch.window.height.toDouble(), 0.0)
@@ -169,7 +169,7 @@ override fun resumeAnimation(it: ChItem) {
 ```kt
 circleOut(from: Double, to: Double): Double
 ```
-* 실행 ease circleOut
+* 실행 easing : circleOut
 ```kt
 override fun resumeAnimation(it: ChItem) {
     y = it.circleOut(Ch.window.height.toDouble(), 0.0)
@@ -181,7 +181,7 @@ override fun resumeAnimation(it: ChItem) {
 ```kt
 circleInOut(from: Double, to: Double): Double
 ```
-* 실행 ease circleInOut
+* 실행 easing : circleInOut
 ```kt
 override fun resumeAnimation(it: ChItem) {
     y = it.circleInOut(Ch.window.height.toDouble(), 0.0)
@@ -193,7 +193,7 @@ override fun resumeAnimation(it: ChItem) {
 ```kt
 quadraticIn(from: Double, to: Double): Double
 ```
-* 실행 ease quadraticIn
+* 실행 easing : quadraticIn
 ```kt
 override fun resumeAnimation(it: ChItem) {
     y = it.quadraticIn(Ch.window.height.toDouble(), 0.0)
@@ -205,7 +205,7 @@ override fun resumeAnimation(it: ChItem) {
 ```kt
 quadraticOut(from: Double, to: Double): Double
 ```
-* 실행 ease quadraticOut
+* 실행 easing : quadraticOut
 ```kt
 override fun resumeAnimation(it: ChItem) {
     y = it.quadraticOut(Ch.window.height.toDouble(), 0.0)
@@ -217,7 +217,7 @@ override fun resumeAnimation(it: ChItem) {
 ```kt
 linear(from: Double, to: Double): Double
 ```
-* 실행 ease bounceOut
+* 실행 easing : bounceOut
 ```kt
 override fun resumeAnimation(it: ChItem) {
     y = it.bounceOut(Ch.window.height.toDouble(), 0.0)
