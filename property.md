@@ -409,3 +409,41 @@ Textview에 fontFamily 설정
 ```kt
 Ch.prop.text.fontFamily(v, "lobster") 
 ```
+
+### Ch.prop.text.inputType()
+```kt
+Ch.prop.text.inputType(view: TextView, inputType: Int)
+/* InputType.TYPE_CLASS_DATETIME, InputType.TYPE_CLASS_NUMBER, 
+InputType.TYPE_CLASS_PHONE, InputType.TYPE_CLASS_TEXT, 
+InputType.TYPE_DATETIME_VARIATION_DATE, InputType.TYPE_DATETIME_VARIATION_NORMAL, 
+InputType.TYPE_DATETIME_VARIATION_TIME,
+InputType.TYPE_MASK_CLASS, InputType.TYPE_MASK_FLAGS, InputType.TYPE_MASK_VARIATION,
+InputType.TYPE_NULL, InputType.TYPE_NUMBER_FLAG_DECIMAL, InputType.TYPE_NUMBER_FLAG_SIGNED, 
+InputType.TYPE_NUMBER_VARIATION_NORMAL, InputType.TYPE_NUMBER_VARIATION_PASSWORD,
+InputType.TYPE_TEXT_FLAG_AUTO_COMPLETE, InputType.TYPE_TEXT_FLAG_AUTO_CORRECT, 
+InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS, InputType.TYPE_TEXT_FLAG_CAP_SENTENCES, 
+InputType.TYPE_TEXT_FLAG_CAP_WORDS, InputType.TYPE_TEXT_FLAG_IME_MULTI_LINE, 
+InputType.TYPE_TEXT_FLAG_MULTI_LINE, InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS,
+InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, InputType.YPE_TEXT_VARIATION_EMAIL_SUBJECT,
+InputType.TYPE_TEXT_VARIATION_FILTER, InputType.TYPE_TEXT_VARIATION_LONG_MESSAGE, 
+InputType.TYPE_TEXT_VARIATION_NORMAL, InputType.TYPE_TEXT_VARIATION_PASSWORD,
+InputType.TYPE_TEXT_VARIATION_PERSON_NAME, InputType.TYPE_TEXT_VARIATION_PHONETIC, 
+InputType.TYPE_TEXT_VARIATION_POSTAL_ADDRESS, InputType.TYPE_TEXT_VARIATION_SHORT_MESSAGE, 
+InputType.TYPE_TEXT_VARIATION_URI, InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD, 
+InputType.TYPE_TEXT_VARIATION_WEB_EDIT_TEXT, InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS, 
+InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD */
+
+Ch.prop.text.inputType(view: TextView, v: String)
+/* "date", "datetime", "none", "number", "numberdecimal", "numberpassword",
+"numbersigned", "phone", "text", "textautocomplete", "textautocorrect", 
+"textcapcharacters", "textcapsentences", "textcapwords", "textemailaddress", 
+"textemailsubject", "textfilter", "textimemultiline", "textlongmessage", 
+"textmultiline", "textnosuggestions", "textpassword", "textpersonname",
+"textphonetic", "textpostaladdress", "textshortmessage", "texturi", 
+"textvisiblepassword", "textwebedittext", "textwebemailaddress", 
+"textwebpassword", "time" */
+```
+Textview에 inputType(InputFilter) 설정
+```kt
+Ch.prop.text.inputType(v, 100) 
+```
