@@ -432,6 +432,7 @@ InputType.TYPE_TEXT_VARIATION_POSTAL_ADDRESS, InputType.TYPE_TEXT_VARIATION_SHOR
 InputType.TYPE_TEXT_VARIATION_URI, InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD, 
 InputType.TYPE_TEXT_VARIATION_WEB_EDIT_TEXT, InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS, 
 InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD */
+[InputType reference](https://developer.android.com/reference/android/text/InputType)
 
 Ch.prop.text.inputType(view: TextView, v: String)
 /* "date", "datetime", "none", "number", "numberdecimal", "numberpassword",
