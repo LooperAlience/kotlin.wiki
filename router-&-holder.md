@@ -9,7 +9,7 @@
 * [jump()](https://github.com/ChelaFramework/kotlin/wiki/router#jump)
 
 
-## ChRouter/<T>(class)
+## ChRouter'<T>(class)
 ### Ch.router(private val base: ChHolderBase<T>):ChRouter<T>
 ```kt
 Ch.router(private val base: ChHolderBase<T>
