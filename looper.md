@@ -37,3 +37,29 @@ App.looper{
 ```kt
 stop()
 ```
+* 실행을 멈춤
+
+### pause()
+```kt
+stop()
+```
+* 실행 일시정지함
+
+### resume()
+```kt
+stop()
+```
+* 실행 일시정지를 취소
+
+### linear()
+```kt
+linear(from: Double, to: Double): Double
+```
+* 실행 ease linear
+```kt
+override fun resumeAnimation(it: ChItem) {
+    y = it.linear(Ch.window.height.toDouble(), 0.0)
+    alpha = it.linear(0.0, 1.0)
+}
+```
+
