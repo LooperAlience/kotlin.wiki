@@ -25,8 +25,8 @@
 App.looper(block:ItemDSL.()->Unit):Sequence
 ```
 * 메인 Thread에서 실행 처리
-* time(Int) : 시간(밀리세컨, 1000이 1초)
-* delay(Int) : 딜레이(밀리세컨, 1000이 1초)
+* time(Int) : 시간(밀리세컨, 1000 -> 1초)
+* delay(Int) : 딜레이(밀리세컨, 1000 -> 1초)
 * loop(Int) : 반복(개)
 * block((ChItem)->Unit)) : 실행할 내용
 * ended((ChItem)->Unit)) : 종료후 실행할 내용
