@@ -121,7 +121,6 @@ override fun resumeAnimation(it: ChItem) {
 sineIn(from: Double, to: Double): Double
 ```
 * 실행 ease sineIn
-![easeInSine](https://developers.google.com/web/fundamentals/design-and-ux/animations/images/ease-in.png)
 ```kt
 override fun resumeAnimation(it: ChItem) {
     y = it.sineIn(Ch.window.height.toDouble(), 0.0)
