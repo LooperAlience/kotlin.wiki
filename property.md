@@ -506,8 +506,8 @@ Ch.prop.view.background(view, "#00ff00")
 ```kt
 Ch.prop.view.shadow(view: View, v: Number)
 ```
-View에 shadow(elevation) 설정(px)
-VERSION : Build.VERSION_CODES.LOLLIPOP 이상
+* View에 shadow(elevation) 설정(px)
+* VERSION : Build.VERSION_CODES.LOLLIPOP 이상
 ```kt
 Ch.prop.view.shadow(view, 14) 
 ```
@@ -534,8 +534,8 @@ Ch.prop.view.y(view, 14)
 ```kt
 Ch.prop.view.z(view: View, v: Number)
 ```
-View에 z(translationZ) 설정(px)
-VERSION : Build.VERSION_CODES.LOLLIPOP 이상
+* View에 z(translationZ) 설정(px)
+* VERSION : Build.VERSION_CODES.LOLLIPOP 이상
 ```kt
 Ch.prop.view.z(view, 14) 
 ```
