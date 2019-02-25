@@ -451,3 +451,37 @@ Textview에 inputType 설정
 Ch.prop.text.inputType(v, "number") 
 Ch.prop.text.inputType(v, InputType.TYPE_CLASS_PHONE)
 ```
+
+## View
+
+### Ch.prop.view.tag()
+```kt
+Ch.prop.view.tag(view: View, v:String)
+```
+View에 tag 설정
+```kt
+Ch.prop.view.tag(view, "tag")
+```
+
+### Ch.prop.view.isEnabled()
+```kt
+Ch.prop.view.isEnabled(view: View, v:Boolean)
+```
+View에 isEnabled설정
+```kt
+Ch.prop.view.isEnabled(view, false)
+```
+
+### Ch.prop.view.visibility()
+```kt
+Ch.prop.view.visibility(view: View, v:Boolean)
+// true -> View.VISIBLE, false -> View.GONE
+
+Ch.prop.view.visibility(view: View, v:visibilityInt)
+// View.VISIBLE, View.INVISIBLE, View.GONE
+```
+View에 visibility설정
+```kt
+Ch.prop.view.visibility(view, false)
+Ch.prop.view.visibility(view, View.GONE)
+```
