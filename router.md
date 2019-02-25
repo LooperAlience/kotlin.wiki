@@ -1,7 +1,7 @@
 ### router[목차]
 ## Ch.router()
 * [Ch.router()](https://github.com/ChelaFramework/kotlin/wiki/router#chrouter)
-* [restore()](https://github.com/ChelaFramework/kotlin/wiki/router#restore)
+* [instance.restore()](https://github.com/ChelaFramework/kotlin/wiki/router#restore)
 * [unlockPush()](https://github.com/ChelaFramework/kotlin/wiki/router#unlockPush)
 * [unlockPop()](https://github.com/ChelaFramework/kotlin/wiki/router#unlockPop)
 * [push()](https://github.com/ChelaFramework/kotlin/wiki/router#push)
