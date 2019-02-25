@@ -68,7 +68,6 @@ stop()
 ```
 * 실행 일시정지를 취소
 
-Easing Functions in the New Form Based on Bézier Curves - Scientific Figure on ResearchGate. Available from: https://www.researchgate.net/figure/Image-of-set-of-Penners-easing-functions_fig3_308007569 [accessed 25 Feb, 2019]
 
 ### linear()
 ```kt
