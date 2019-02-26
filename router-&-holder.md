@@ -153,7 +153,7 @@ abstract class Scene: ChHolder<View>(){
 * class ChGroupBase: ChHolderBase\<View\> : View 타입 HolderBase
 * class ChFragmentBase: ChHolderBase\<ChFragmentInfo\> : Fragment 타입 HolderBase
 
-## ChGroupBase
+## ChGroupBase(class)
 ```kt
 class ChGroupBase: ChHolderBase<View>(){
     lateinit var inflater:LayoutInflater
@@ -176,7 +176,7 @@ class ChGroupBase: ChHolderBase<View>(){
 }
 ```
 
-## ChFragmentBase
+## ChFragmentBase(class)
 ```kt
 class ChFragmentBase: ChHolderBase<ChFragmentInfo>(){
     lateinit var manager:FragmentManager
