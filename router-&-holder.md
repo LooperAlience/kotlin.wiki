@@ -192,6 +192,15 @@ class ChFragmentBase: ChHolderBase<ChFragmentInfo>(){
 protected fun restore()
 ```
 * 라우터의 restore(복원)함수를 호출한다.
+```kt
+//ChGroupBase
+fun group(it:ViewGroup){
+    group = it
+    inflater = (group.context as AppCompatActivity).layoutInflater
+    group.removeAllViews()
+    restore()
+}
+```
 
 ### push()
 ```kt
@@ -206,3 +215,37 @@ override fun push(holder: ChHolder<View>){
     group.visibility = View.VISIBLE
 }
 ```
+
+### pop()
+```kt
+protected open fun pop(holder: ChHolder<T>)
+```
+* 라우터가 pop될때 호출된다.
+* pop될 때 HolderBase가 해야 할 일이 있을 때 함수를 오버라이드해서 내부를 구현한다.
+```kt
+//ChGroupBase
+override fun pop(holder: ChHolder<View>){
+    group.removeViewAt(group.childCount - 1)
+    if(group.childCount == 0) group.visibility = View.GONE
+}
+```
+```kt
+//ChFragmentBase
+override fun pop(holder: ChHolder<ChFragmentInfo>){
+    manager.popBackStackImmediate()
+}
+```
+
+### pause()
+```kt
+protected open fun pause(holder: ChHolder<T>)
+```
+* 라우터가 pause될때 호출된다.
+* pause될때 HolderBase가 해야 할 일이 있을 때 함수를 오버라이드해서 내부를 구현한다.
+
+### resume()
+```kt
+protected open fun resume(holder: ChHolder<T>)
+```
+* 라우터가 resume될때 호출된다.
+* resume될때 HolderBase가 해야 할 일이 있을 때 함수를 오버라이드해서 내부를 구현한다.
