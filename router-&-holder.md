@@ -1,12 +1,12 @@
 ### ChRouter[목차]
 ## Ch.router()
 * [Ch.router()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#chrouter)
-* [restore()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#restore)
-* [unlockPush()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#unlockPush)
-* [unlockPop()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#unlockPop)
-* [push()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#push)
-* [pop()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#pop)
-* [jump()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#jump)
+* [restore()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#restoreChRouter)
+* [unlockPush()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#unlockPushChRouter)
+* [unlockPop()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#unlockPopChRouter)
+* [push()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#pushChRouter)
+* [pop()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#popChRouter)
+* [jump()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#jumpChRouter)
 
 ### CHHolder[목차]
 * [ChHolder(abstract class)](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#chholderabstract-class)
@@ -37,7 +37,7 @@ var groupBase = Ch.groupBase()
 val router = Ch.router(groupBase)
 ```
 
-### restore()
+### restore() : ChRouter
 ```kt
 restore()
 ```
@@ -46,7 +46,7 @@ restore()
 router.restore()
 ```
 
-### unlockPush()
+### unlockPush() : ChRouter
 ```kt
 unlockPush()
 ```
@@ -56,7 +56,7 @@ unlockPush()
 App.router.unlockPush()
 ```
 
-### unlockPop()
+### unlockPop() : ChRouter
 ```kt
 unlockPop()
 ```
@@ -66,7 +66,7 @@ unlockPop()
 App.router.unlockPop()
 ```
 
-### push()
+### push() : ChRouter
 ```kt
 push(holder: ChHolder<T>, isAutoUnlock:Boolean = true)
 ```
@@ -87,7 +87,7 @@ App.router.push(Main, false)
 ```
 
 
-### pop()
+### pop() : ChRouter
 ```kt
 pop(isAutoUnlock:Boolean = true):Int
 ```
@@ -98,7 +98,7 @@ pop(isAutoUnlock:Boolean = true):Int
 router.pop()
 ```
 
-### jump()
+### jump() : ChRouter
 ```kt
 jump(holder: ChHolder<T>)
 ```
