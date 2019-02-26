@@ -52,3 +52,55 @@ object SplashVM:ChViewModel(){
     val title = Title
 }
 ```
+
+### start() : ChViewModel
+```kt
+start()
+```
+* View가 start될 때 데이터를 변경시키는 데 사용
+
+### end() : ChViewModel
+```kt
+end()
+```
+* View가 end될 때 데이터를 변경시키는 데 사용
+
+### paused() : ChViewModel
+```kt
+paused()
+```
+* View가 paused될 때 데이터를 변경시키는 데 사용
+
+
+### resumeAnimation() : ChViewModel
+```kt
+resumeAnimation(it: ChItem)
+```
+* View가 resumeAnimation될 때 데이터를 변경시키는 데 사용
+* 매개변수가 ChItem으로 오기 때문에 easing처리를 할 수 있다.
+* [참고문서 - ChItem](https://github.com/ChelaFramework/kotlin/wiki/looper#chitem)
+```kt
+override fun resumeAnimation(it: ChItem) {
+    x = it.circleOut(Ch.window.width.toDouble(), 0.0)
+    alpha = it.circleOut(0.5, 1.0)
+}
+```
+```kt
+override fun resumeAnimation(it:ChItem){
+    alpha = it.circleOut(0.0, 1.0)
+}
+```
+
+### pauseAnimation() : ChViewModel
+```kt
+pauseAnimation(it: ChItem)
+```
+* View가 pauseAnimation될 때 데이터를 변경시키는 데 사용
+* 매개변수가 ChItem으로 오기 때문에 easing처리를 할 수 있다.
+* [참고문서 - ChItem](https://github.com/ChelaFramework/kotlin/wiki/looper#chitem)
+```kt
+override fun pauseAnimation(it: ChItem) {
+    x = it.circleOut(0.0, -Ch.window.width.toDouble())
+    alpha = it.circleOut(1.0, 0.5)
+}
+```
