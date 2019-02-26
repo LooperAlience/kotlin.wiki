@@ -1,5 +1,4 @@
 ### ChRouter[목차]
-## Ch.router()
 * [Ch.router()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#chrouter)
 * [restore()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#restore--ChRouter)
 * [unlockPush()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#unlockPush--ChRouter)
