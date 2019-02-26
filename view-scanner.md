@@ -1,5 +1,11 @@
 ### Ch.scanner[목차]
 * [Ch.scanner.get()](https://github.com/ChelaFramework/kotlin/wiki/view-scanner#chscannerget)
+* [Ch.scanner.scan()](https://github.com/ChelaFramework/kotlin/wiki/view-scanner#chscannerscan)
+
+### Ch.ChScanned[목차]
+* [render()](https://github.com/ChelaFramework/kotlin/wiki/view-scanner#render)
+* [renderSync()](https://github.com/ChelaFramework/kotlin/wiki/view-scanner#renderSync)
+* [subView()](https://github.com/ChelaFramework/kotlin/wiki/view-scanner#subView)
 
 ## ChScanner
 * 스캐너
