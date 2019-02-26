@@ -101,12 +101,26 @@ router.jump(holder)
 ```kt
 Ch.router(private val base: ChHolderBase<T>
 ```
-* Hoder들의 router처리기
-* [생성자]
+* 뷰를 가지고 있는 대상
+* 추상 클래스 : ChHolder<ViewType>을 상속해서 구현한다.
 ```kt
-val framentBase = Ch.fragmentBase()
-val routerf = Ch.router(framentBase)
-
-var groupBase = Ch.groupBase()
-val router = Ch.router(groupBase)
+object Step1FHD:ChHolder<ChFragmentInfo>(){
+    val info = ChFragmentInfo(
+        fragment = F1()
+    )
+    override fun create(base: ChHolderBase<ChFragmentInfo>): ChFragmentInfo  = info
+    override fun push(base: ChHolderBase<ChFragmentInfo>, isRestore:Boolean){
+        with(info.fragment) {
+            view?.findViewById<TextView>(R.id.textView)?.let {
+                with(Ch.prop){
+                    view.background(it, "#aaffaa")
+                    text.text(it, "fragment2")
+                    event.click(it, View.OnClickListener {
+                        startActivity(Intent(context, Hika::class.java))
+                    })
+                }
+            }
+        }
+    }
+}
 ```
