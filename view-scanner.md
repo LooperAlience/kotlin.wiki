@@ -59,6 +59,8 @@ App.looper{
 ```kt
 subView(key:String):View?
 ```
-* ...
+* 특정키로 Scanned의 View를 얻고 싶을 때 사용
 ```kt
 ```
+
+
