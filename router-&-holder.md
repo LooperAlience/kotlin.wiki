@@ -13,7 +13,11 @@
 
 ### ChHolderBase[목차]
 * [ChHolderBase(abstract class)](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#ChHolderBaseabstract-class)
-* [restore()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#restore)
+* [restore()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#restore--chholderbase)
+* [push()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#push--chholderbase)
+* [pop()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#pop--chholderbase)
+* [pause()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#pause--chholderbase)
+* [resume()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#resume--chholderbase)
 
 
 ## ChRouter\<T\>(class)
@@ -209,7 +213,7 @@ fun group(it:ViewGroup){
 }
 ```
 
-### push()
+### push() : ChHolderBase
 ```kt
 protected open fun push(holder: ChHolder<T>)
 ```
@@ -223,7 +227,7 @@ override fun push(holder: ChHolder<View>){
 }
 ```
 
-### pop()
+### pop() : ChHolderBase
 ```kt
 protected open fun pop(holder: ChHolder<T>)
 ```
@@ -243,14 +247,14 @@ override fun pop(holder: ChHolder<ChFragmentInfo>){
 }
 ```
 
-### pause()
+### pause() : ChHolderBase
 ```kt
 protected open fun pause(holder: ChHolder<T>)
 ```
 * 라우터가 pause될때 호출된다.
 * pause될때 HolderBase가 해야 할 일이 있을 때 함수를 오버라이드해서 내부를 구현한다.
 
-### resume()
+### resume() : ChHolderBase
 ```kt
 protected open fun resume(holder: ChHolder<T>)
 ```
