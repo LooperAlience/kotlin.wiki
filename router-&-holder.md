@@ -186,3 +186,23 @@ class ChFragmentBase: ChHolderBase<ChFragmentInfo>(){
     }
 }
 ```
+
+### restore()
+```kt
+protected fun restore()
+```
+* 라우터의 restore(복원)함수를 호출한다.
+
+### push()
+```kt
+protected open fun push(holder: ChHolder<T>)
+```
+* 라우터가 push될때 호출된다.
+* push될때 HolderBase가 해야 할 일이 있을 때 함수를 오버라이드해서 내부를 구현한다.
+```kt
+//ChGroupBase
+override fun push(holder: ChHolder<View>){
+    group.addView(holder.create(this))
+    group.visibility = View.VISIBLE
+}
+```
