@@ -1,6 +1,10 @@
 ### ChViewModel[목차]
 * [ChViewModel(abstract class)](https://github.com/ChelaFramework/kotlin/wiki/view-model#ChViewModelabstract-class)
-* [start()](https://github.com/ChelaFramework/kotlin/wiki/view-model#start)
+* [start()](https://github.com/ChelaFramework/kotlin/wiki/view-model#start--chviewmodel)
+* [end()](https://github.com/ChelaFramework/kotlin/wiki/view-model#end--chviewmodel)
+* [paused()](https://github.com/ChelaFramework/kotlin/wiki/view-model#paused--chviewmodel)
+* [resumeAnimation()](https://github.com/ChelaFramework/kotlin/wiki/view-model#resumeAnimation--chviewmodel)
+* [pauseAnimation()](https://github.com/ChelaFramework/kotlin/wiki/view-model#pauseAnimation--chviewmodel)
 
 
 ## ChViewModel(abstract class)
