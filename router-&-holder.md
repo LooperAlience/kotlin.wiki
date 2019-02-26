@@ -137,7 +137,7 @@ abstract class Scene: ChHolder<View>(){
 
 ## ChHolderBase(abstract class)
 
-* ViewType에 따라 push와 pop에서 해야 할 일이 다르므로 그 부분을 ChHolderBase를 상속받은 각자의 ViewBase를 만든다.
+* ViewType에 따라 push와 pop에서 해야 할 일이 다르므로 그 부분을 ChHolderBase를 상속받은 각자의 HolderBase를 만든다.
 * 추상 클래스 : ChHolderBase\<ViewType\>을 상속해서 구현한다.
 * class ChGroupBase: ChHolderBase<View> : View 타입 HolderBase
 * class ChFragmentBase: ChHolderBase<ChFragmentInfo> : Fragment 타입 HolderBase
