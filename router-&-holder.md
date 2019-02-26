@@ -97,33 +97,21 @@ router.jump(holder)
 
 
 ## ChHolder(abstract class)
-### Ch.router(private val base: ChHolderBase<T>):ChRouter<T>
-```kt
-Ch.router(private val base: ChHolderBase<T>
-```
+
 * 뷰를 물고 있는 대상
 * 추상 클래스 : ChHolder\<ViewType\>을 상속해서 구현한다.
+[참고 코드 MainHD](https://github.com/ChelaFramework/kotlin/blob/master/app/src/main/java/chela/androidTest/holder/MainHD.kt)
 ```kt
-object Step1FHD:ChHolder<ChFragmentInfo>(){
-    val info = ChFragmentInfo(
-        fragment = F1()
-    )
-    override fun create(base: ChHolderBase<ChFragmentInfo>): ChFragmentInfo  = info
-    override fun push(base: ChHolderBase<ChFragmentInfo>, isRestore:Boolean){
-        with(info.fragment) {
-            view?.findViewById<TextView>(R.id.textView)?.let {
-                with(Ch.prop){
-                    view.background(it, "#aaffaa")
-                    text.text(it, "fragment2")
-                    event.click(it, View.OnClickListener {
-                        startActivity(Intent(context, Hika::class.java))
-                    })
-                }
-            }
-        }
+object MainHD: ChHolder<View>(){
+    private val main = MainVM
+
+    override fun create(base: ChHolderBase<View>): View{
+        if(base !is ChGroupBase) throw Exception("invalid base:$base")
+        return Ch.scanner.scan(this, base.inflate(R.layout.main)).render()
     }
 }
 ```
+
 ```kt
 abstract class Scene: ChHolder<View>(){
     private var inflater: LayoutInflater? = null
@@ -143,5 +131,58 @@ abstract class Scene: ChHolder<View>(){
     fun alert(msg:String) = AppVM.alert(msg, scan!!)
     abstract fun layout():Int
     abstract fun vmInit()
+}
+```
+
+
+## ChHolderBase(abstract class)
+
+* ViewType에 따라 push와 pop에서 해야 할 일이 다르므로 그 부분을 ChHolderBase를 상속받은 각자의 ViewBase를 만든다.
+* 추상 클래스 : ChHolderBase\<ViewType\>을 상속해서 구현한다.
+* class ChGroupBase: ChHolderBase<View> : View 타입 HolderBase
+* class ChFragmentBase: ChHolderBase<ChFragmentInfo> : Fragment 타입 HolderBase
+```kt
+class ChGroupBase: ChHolderBase<View>(){
+    lateinit var inflater:LayoutInflater
+    lateinit var group:ViewGroup
+    fun group(it:ViewGroup){
+        group = it
+        inflater = (group.context as AppCompatActivity).layoutInflater
+        group.removeAllViews()
+        restore()
+    }
+    fun inflate(id:Int, isMerge:Boolean = false):View = inflater.inflate(id, group, isMerge)
+    override fun push(holder: ChHolder<View>){
+        group.addView(holder.create(this))
+        group.visibility = View.VISIBLE
+    }
+    override fun pop(holder: ChHolder<View>){
+        group.removeViewAt(group.childCount - 1)
+        if(group.childCount == 0) group.visibility = View.GONE
+    }
+}
+```
+
+```kt
+class ChFragmentBase: ChHolderBase<ChFragmentInfo>(){
+    lateinit var manager:FragmentManager
+    var container:Int = 0
+    override fun push(holder: ChHolder<ChFragmentInfo>) = with(holder.create(this)) {
+        val ft = manager.beginTransaction()
+        if(transition != 0) ft.setTransition(transition)
+        if(style != 0) ft.setTransitionStyle(style)
+        when(animation.size){
+            2->ft.setCustomAnimations(animation[0], animation[1])
+            4->ft.setCustomAnimations(animation[0], animation[1], animation[2], animation[3])
+        }
+        ft.add(container, fragment, tag)
+        ft.addToBackStack(backStack)
+        ft.commitAllowingStateLoss()
+        manager.executePendingTransactions()
+        Unit
+    }
+    override fun pop(holder: ChHolder<ChFragmentInfo>){
+        manager.popBackStackImmediate()
+    }
 }
 ```
