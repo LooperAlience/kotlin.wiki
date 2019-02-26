@@ -6,6 +6,14 @@
 * [resumeAnimation()](https://github.com/ChelaFramework/kotlin/wiki/view-model#resumeAnimation--chviewmodel)
 * [pauseAnimation()](https://github.com/ChelaFramework/kotlin/wiki/view-model#pauseAnimation--chviewmodel)
 
+### ChStyleModel[목차]
+* [ChStyleModel(abstract class)](https://github.com/ChelaFramework/kotlin/wiki/view-model#ChStyleModelabstract-class)
+* [start()](https://github.com/ChelaFramework/kotlin/wiki/view-model#start--ChStyleModel)
+* [end()](https://github.com/ChelaFramework/kotlin/wiki/view-model#end--ChStyleModel)
+* [paused()](https://github.com/ChelaFramework/kotlin/wiki/view-model#paused--ChStyleModel)
+* [resumeAnimation()](https://github.com/ChelaFramework/kotlin/wiki/view-model#resumeAnimation--ChStyleModel)
+* [pauseAnimation()](https://github.com/ChelaFramework/kotlin/wiki/view-model#pauseAnimation--ChStyleModel)
+
 
 ## ChViewModel(abstract class)
 * ChViewModel를 상속해서 VM클래스를 만든다.
@@ -207,5 +215,110 @@ override fun pauseAnimation(it: ChItem) {
             SigninVM.isValid()
         }
     }
+}
+```
+```kt
+@STYLE class ModalHolder:ChStyleModel(){
+    companion object {
+        val popTime = Ch.time(320)
+        val pushTime = Ch.time(350)
+    }
+    var visibility = View.VISIBLE
+    var y = 0.0
+    var alpha = 1.0
+    override fun start(){
+        y = Ch.window.height.toDouble()
+        alpha = 0.0
+        visibility = View.VISIBLE
+    }
+    override fun end(){
+        y = 0.0
+        alpha = 1.0
+    }
+    override fun paused(){
+        start()
+        visibility = View.GONE
+    }
+    override fun resumeAnimation(it: ChItem) {
+        y = it.sineOut(Ch.window.height.toDouble(), 0.0)
+        alpha = it.sineOut(0.0, 1.0)
+    }
+    override fun pauseAnimation(it: ChItem) {
+        y = it.sineIn(0.0, Ch.window.height.toDouble())
+        alpha = it.sineIn(1.0, 0.0)
+    }
+}
+```
+
+### start() : ChStyleModel
+```kt
+start()
+```
+* View가 start될 때 데이터를 변경시키는 데 사용
+* ChViewModel의 start 메서드와 동일함
+```kt
+override fun start(){
+    alpha = 0.0
+    marginTop = 50.0.DptoPx
+    scaleX = 0.8
+    scaleY = 0.8
+}
+```
+
+### end() : ChStyleModel
+```kt
+end()
+```
+* View가 end될 때 데이터를 변경시키는 데 사용
+* ChViewModel의 end메서드와 동일함
+```kt
+override fun end(){
+    alpha = 1.0
+    marginTop = 0.0
+    scaleX = 1.0
+    scaleY = 1.0
+}
+```
+
+### paused() : ChStyleModel
+```kt
+paused()
+```
+* View가 paused될 때 데이터를 변경시키는 데 사용
+* ChViewModel의 paused메서드와 동일함
+```kt
+override fun paused(){
+    start()
+    visibility = View.GONE
+}
+```
+
+
+### resumeAnimation() : ChStyleModel
+```kt
+resumeAnimation(it: ChItem)
+```
+* View가 resumeAnimation될 때 데이터를 변경시키는 데 사용
+* 매개변수가 ChItem으로 오기 때문에 easing처리를 할 수 있다.
+* [참고문서 - ChItem](https://github.com/ChelaFramework/kotlin/wiki/looper#chitemclass)
+```kt
+override fun resumeAnimation(it: ChItem) {
+    y = it.sineOut(Ch.window.height.toDouble(), 0.0)
+    alpha = it.sineOut(0.0, 1.0)
+}
+```
+
+
+### pauseAnimation() : ChStyleModel
+```kt
+pauseAnimation(it: ChItem)
+```
+* View가 pauseAnimation될 때 데이터를 변경시키는 데 사용
+* 매개변수가 ChItem으로 오기 때문에 easing처리를 할 수 있다.
+* [참고문서 - ChItem](https://github.com/ChelaFramework/kotlin/wiki/looper#chitemclass)
+```kt
+override fun pauseAnimation(it: ChItem) {
+    y = it.sineIn(0.0, Ch.window.height.toDouble())
+    alpha = it.sineIn(1.0, 0.0)
 }
 ```
