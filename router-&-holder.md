@@ -9,7 +9,7 @@
 * [jump()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#jump)
 
 ### CHHolder[목차]
-* [ChHolder(abstract class)](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#ChHolder(abstractclass))
+* [ChHolder(abstract class)](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#chholderabstract-class)
 
 
 
