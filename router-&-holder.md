@@ -152,6 +152,8 @@ abstract class Scene: ChHolder<View>(){
 * 추상 클래스 : ChHolderBase\<ViewType\>을 상속해서 구현한다.
 * class ChGroupBase: ChHolderBase\<View\> : View 타입 HolderBase
 * class ChFragmentBase: ChHolderBase\<ChFragmentInfo\> : Fragment 타입 HolderBase
+
+## ChGroupBase
 ```kt
 class ChGroupBase: ChHolderBase<View>(){
     lateinit var inflater:LayoutInflater
@@ -174,6 +176,7 @@ class ChGroupBase: ChHolderBase<View>(){
 }
 ```
 
+## ChFragmentBase
 ```kt
 class ChFragmentBase: ChHolderBase<ChFragmentInfo>(){
     lateinit var manager:FragmentManager
