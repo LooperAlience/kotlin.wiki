@@ -101,7 +101,7 @@ router.jump(holder)
 ```kt
 Ch.router(private val base: ChHolderBase<T>
 ```
-* 뷰를 가지고 있는 대상
+* 뷰를 물고 있는 대상
 * 추상 클래스 : ChHolder\<ViewType\>을 상속해서 구현한다.
 ```kt
 object Step1FHD:ChHolder<ChFragmentInfo>(){
