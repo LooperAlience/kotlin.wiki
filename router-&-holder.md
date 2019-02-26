@@ -1,12 +1,12 @@
 ### ChRouter[목차]
 ## Ch.router()
 * [Ch.router()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#chrouter)
-* [restore()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#restoreChRouter)
-* [unlockPush()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#unlockPushChRouter)
-* [unlockPop()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#unlockPopChRouter)
-* [push()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#pushChRouter)
-* [pop()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#popChRouter)
-* [jump()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#jumpChRouter)
+* [restore()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#restore--ChRouter)
+* [unlockPush()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#unlockPush--ChRouter)
+* [unlockPop()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#unlockPop--ChRouter)
+* [push()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#push--ChRouter)
+* [pop()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#pop--ChRouter)
+* [jump()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#jump--ChRouter)
 
 ### CHHolder[목차]
 * [ChHolder(abstract class)](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#chholderabstract-class)
