@@ -11,6 +11,9 @@
 ### CHHolder[목차]
 * [ChHolder(abstract class)](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#chholderabstract-class)
 
+### ChHolderBase[목차]
+* [ChHolderBase(abstract class)](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#ChHolderBaseabstract-class)
+* [restore()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#restore)
 
 
 ## ChRouter\<T\>(class)
