@@ -22,3 +22,6 @@ Ch.scanner.scan("hika", root).render()
 private var scan:ChScanned? = null
 scan = Ch.scanner.scan(this, view)
 ```
+```kt
+Ch.scanner.scan(this, base.inflate(R.layout.main)).render()
+```
