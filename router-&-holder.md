@@ -124,3 +124,24 @@ object Step1FHD:ChHolder<ChFragmentInfo>(){
     }
 }
 ```
+```kt
+abstract class Scene: ChHolder<View>(){
+    private var inflater: LayoutInflater? = null
+    private var scan:ChScanned? = null
+    override fun create(base: ChHolderBase<View>):View{
+        if(base !is ChGroupBase) throw Exception("")
+        vmInit()
+        if(base.inflater != inflater) {
+            inflater = base.inflater
+            val view = base.inflate(layout())
+            scan?.let{it.view = view} ?: run{scan = Ch.scanner.scan(this, view)}
+        }
+        return scan!!.render()
+    }
+    fun render() = scan?.render()
+    fun renderSync() = scan?.renderSync()
+    fun alert(msg:String) = AppVM.alert(msg, scan!!)
+    abstract fun layout():Int
+    abstract fun vmInit()
+}
+```
