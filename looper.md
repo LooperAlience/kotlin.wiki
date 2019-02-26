@@ -50,6 +50,7 @@ App.looper{
 ```
 
 ## ChItem(class)
+* easing처리를 하는 클래스
 ### stop()
 ```kt
 stop()
