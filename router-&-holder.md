@@ -10,6 +10,11 @@
 
 ### CHHolder[목차]
 * [ChHolder(abstract class)](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#chholderabstract-class)
+* [create()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#create--ChHolder)
+* [push()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#push--ChHolder)
+* [resume()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#resume--ChHolder)
+* [pause()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#pause--ChHolder)
+* [pop()](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#pop--ChHolder)
 
 ### ChHolderBase[목차]
 * [ChHolderBase(abstract class)](https://github.com/ChelaFramework/kotlin/wiki/router-%26-holder#ChHolderBaseabstract-class)
@@ -113,7 +118,7 @@ router.jump(holder)
 
 * 뷰를 물고 있는 대상
 * 추상 클래스 : ChHolder\<ViewType\>을 상속해서 구현한다.
-[참고 코드 MainHD](https://github.com/ChelaFramework/kotlin/blob/master/app/src/main/java/chela/androidTest/holder/MainHD.kt)
+* [참고 코드 MainHD](https://github.com/ChelaFramework/kotlin/blob/master/app/src/main/java/chela/androidTest/holder/MainHD.kt)
 ```kt
 object MainHD: ChHolder<View>(){
     private val main = MainVM
@@ -146,6 +151,77 @@ abstract class Scene: ChHolder<View>(){
     abstract fun vmInit()
 }
 ```
+
+### create() : ChHolder
+```kt
+abstract fun create(base: ChHolderBase<T>):T
+```
+* ChHolder가 생성될 때 홀더가 해야 할 일을 오버라이드해서 구현[필수]
+```kt
+//MainHD
+override fun create(base: ChHolderBase<View>): View{
+    if(base !is ChGroupBase) throw Exception("invalid base:$base")
+    return Ch.scanner.scan(this, base.inflate(R.layout.main)).render()
+}
+```
+
+### push() : ChHolder
+```kt
+push(base: ChHolderBase<T>, isRestore:Boolean)
+```
+* 라우터가 push될때 호출된다.
+* push될때 Holder 해야 할 일이 있을 때 함수를 오버라이드해서 내부를 구현한다.
+```kt
+override fun push(base: ChHolderBase<View>, isRestore:Boolean){
+   ...
+}
+```
+
+### resume() : ChHolder
+```kt
+resume(base: ChHolderBase<T>, isRestore:Boolean)
+```
+* 라우터가 resume될때 호출된다.
+* resume될때 Holder 해야 할 일이 있을 때 함수를 오버라이드해서 내부를 구현한다.
+```kt
+override fun resume(base: ChHolderBase<View>, isRestore:Boolean){
+   ...
+}
+```
+
+
+### pause() : ChHolder
+```kt
+pause(base: ChHolderBase<T>, isJump:Boolean)
+```
+* 라우터가 pause될때 호출된다.
+* pause될때 Holder 해야 할 일이 있을 때 함수를 오버라이드해서 내부를 구현한다.
+```kt
+override fun pause(base: ChHolderBase<View>, isJump: Boolean) {
+    ...
+}
+```
+
+
+### pop() : ChHolder
+```kt
+pop(base: ChHolderBase<T>, isJump:Boolean):Boolean = true
+```
+* 라우터가 pop될때 호출된다.
+* pop될때 Holder 해야 할 일이 있을 때 함수를 오버라이드해서 내부를 구현한다.
+```kt
+//Step1HD
+override fun pop(base: ChHolderBase<View>, isJump: Boolean):Boolean {
+    val w = -groupBase.group.width.toDouble()
+    looper{
+        time = 350
+        ended = {base.pop(this@Step1HD)}
+        block = {Ch.prop.view.x(view, it.backIn(0.0, w))}
+    }
+    return false
+}
+```
+
 
 
 ## ChHolderBase(abstract class)
@@ -205,7 +281,7 @@ class ChFragmentBase: ChHolderBase<ChFragmentInfo>(){
 
 ### restore() : ChHolderBase
 ```kt
-protected fun restore()
+restore()
 ```
 * 라우터의 restore(복원)함수를 호출한다.
 ```kt
@@ -220,7 +296,7 @@ fun group(it:ViewGroup){
 
 ### push() : ChHolderBase
 ```kt
-protected open fun push(holder: ChHolder<T>)
+push(holder: ChHolder<T>)
 ```
 * 라우터가 push될때 호출된다.
 * push될때 HolderBase가 해야 할 일이 있을 때 함수를 오버라이드해서 내부를 구현한다.
@@ -234,7 +310,7 @@ override fun push(holder: ChHolder<View>){
 
 ### pop() : ChHolderBase
 ```kt
-protected open fun pop(holder: ChHolder<T>)
+pop(holder: ChHolder<T>)
 ```
 * 라우터가 pop될때 호출된다.
 * pop될 때 HolderBase가 해야 할 일이 있을 때 함수를 오버라이드해서 내부를 구현한다.
@@ -254,14 +330,14 @@ override fun pop(holder: ChHolder<ChFragmentInfo>){
 
 ### pause() : ChHolderBase
 ```kt
-protected open fun pause(holder: ChHolder<T>)
+pause(holder: ChHolder<T>)
 ```
 * 라우터가 pause될때 호출된다.
 * pause될때 HolderBase가 해야 할 일이 있을 때 함수를 오버라이드해서 내부를 구현한다.
 
 ### resume() : ChHolderBase
 ```kt
-protected open fun resume(holder: ChHolder<T>)
+resume(holder: ChHolder<T>)
 ```
 * 라우터가 resume될때 호출된다.
 * resume될때 HolderBase가 해야 할 일이 있을 때 함수를 오버라이드해서 내부를 구현한다.
