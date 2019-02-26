@@ -194,7 +194,7 @@ class ChFragmentBase: ChHolderBase<ChFragmentInfo>(){
 }
 ```
 
-### restore()
+### restore() : ChHolderBase
 ```kt
 protected fun restore()
 ```
