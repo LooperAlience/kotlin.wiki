@@ -16,7 +16,11 @@
 * [json()](https://github.com/ChelaFramework/kotlin/wiki/net#json)
 * [body()](https://github.com/ChelaFramework/kotlin/wiki/net#body)
 * [send()](https://github.com/ChelaFramework/kotlin/wiki/net#send)
-
+## ChResponse
+* [result](https://github.com/ChelaFramework/kotlin/wiki/net#byte)
+* [body](https://github.com/ChelaFramework/kotlin/wiki/net#byte)
+* [byte](https://github.com/ChelaFramework/kotlin/wiki/net#byte)
+* [header()](https://github.com/ChelaFramework/kotlin/wiki/net#header)
 
 ## Ch.net
 * 네트워크, api관련
@@ -133,8 +137,8 @@ Ch.net.api("islogin") {
 Ch.net.http(method:String, url:String): ChHttp
 ```
 * 해당 프로젝트에서 사용하는 api가 아닌 단순히 http통신만 하고 싶은 경우 사용한다.
-* method : "GET" or "POST"
-* 참고 ChHttp 메서드 : header, from, json, body, file, send
+* method : "GET" or "POST"* 
+* [참고 ChHttp 메서드](https://github.com/ChelaFramework/kotlin/wiki/net#chhttpok3class) : header, from, json, body, file, send
 
 ```kt
 ChNet.http("GET", path).send{res ->
@@ -242,5 +246,77 @@ Ch.net.http("GET", path).send{res ->
             fontListener.remove(k)
         }
     }
+}
+```
+
+## ChResponse
+
+### byte
+```kt
+byte:ByteArray?
+```
+* response의 body를 ByteArray로 받음
+
+```kt
+ChNet.http("GET", path).send{res ->
+    res.byte?.let { data ->
+        if(f.createNewFile()) FileOutputStream(f).use{
+            it.write(data)
+        }
+        addFont(k, f)
+        fonts[k]?.let{font->fontListener[k]?.let{
+            it.forEach{it(font)}}
+            fontListener.remove(k)
+        }
+    }
+}
+```
+
+
+### body
+```kt
+body:String?
+```
+* response의 body를 String로 받음
+
+```kt
+Ch.net.apiResponseTask("network"){res,_->res.body != null}
+```
+
+### result
+```kt
+result:Any
+```
+* response의 데이터를 받음
+
+```kt
+// it이 ChResponse
+val result = Ch.net.api("login", "userid" to InputId.userid, "pass" to InputPw.pass){
+    val user = it.result as User
+    it.header("authtoken")?.let{user.authtoken = it}
+    ...
+}
+```
+```kt
+// it이 ChResponse
+Ch.net.api("islogin") {
+    val json = it.result as JSONObject
+    App.isLoading(false)
+    if (json._int("islogin") == 1) App.router.push(Main, false)
+}
+```
+
+
+### header() : ChResponse
+```kt
+body:String?
+```
+* response의 header를 추가함
+```kt
+// it이 ChResponse
+val result = Ch.net.api("login", "userid" to InputId.userid, "pass" to InputPw.pass){
+    val user = it.result as User
+    it.header("authtoken")?.let{user.authtoken = it}
+    ...
 }
 ```
