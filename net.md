@@ -18,7 +18,7 @@
 ```kt
 Ch.net.apiRequestTask(key: String, block: requestTaskF)
 ```
-* api Request(요청)의 key와 할 일 등록
+* Ch.net.api를 호스트 코드에서 실행하기전에 request에 처리해야 할 일들을 넣어줌(프로젝트를 하기 전에 정의해줌)
 * requestTaskF = (http:ChHttp, arg:MutableList<Pair<String, Any>>, taskArg:List<String>)->Boolean
 * 참고 ChHttp 메서드 : header, from, json, body, file, send
 ```kt
@@ -42,7 +42,7 @@ Ch.net.apiRequestTask("gateway"){ http, arg, _ ->
 ```kt
 Ch.net.apiResponseTask(key: String, block: responseTaskF)
 ```
-* api Response(응답)의 key와 할 일 등록
+* Ch.net.api를 호스트 코드에서 실행하기전에 Response에 처리해야 할 일들을 넣어줌(프로젝트를 하기 전에 정의해줌)
 * responseTaskF = (response:ChResponse, taskArg:List<String>)-> Boolean
 * 참고 ChResponse 메서드, 변수 : header(), body, byte
 ```kt
@@ -79,7 +79,8 @@ Ch.net.remove(k:String)
 ```kt
 Ch.net.api(key:String, vararg arg:Pair<String, Any>, block:(ChResponse)->Unit):Ch.ApiResult
 ```
-* 해당 key를 가진 Api를 삭제함
+* 해당 키를 가진 Api를 실행하고 통신함. arg를 보내고 response(ChResponse)를 받고 할 일을 적을 수 있고 결과 값은 Ch.ApiResult로 받음
+* Ch.ApiResult로 받으면 isFail()메서드로 통신이 fail인지 아닌지 알 수 있음
 ```kt
 val result = Ch.net.api("login", "userid" to InputId.userid, "pass" to InputPw.pass){
     val user = it.result as User
