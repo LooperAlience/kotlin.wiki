@@ -18,4 +18,98 @@
 ```kt
 Ch.net.apiRequestTask(key: String, block: requestTaskF)
 ```
-* 
+* api Request(요청)의 key와 할 일 등록
+* requestTaskF = (http:ChHttp, arg:MutableList<Pair<String, Any>>, taskArg:List<String>)->Boolean
+* 참고 ChHttp 메서드 : header, from, json, body, file, send
+```kt
+Ch.net.apiRequestTask("akey"){http, _, _->
+    val a = Ch.crypto.aesKey()
+    App.akey = a
+    http.header("akey", (Ch.crypto.rsaEncrypt(a, App.pkey.second) + App.pkey.first).replace("\n", ""))
+    true
+}
+```
+```kt
+Ch.net.apiRequestTask("gateway"){ http, arg, _ ->
+    val body = "{\"key\":[${arg.find { it.first == "id" }?.second}]}"
+    http.extra["body"] = body
+    true
+}
+```
+
+
+### Ch.net.apiResponseTask()
+```kt
+Ch.net.apiResponseTask(key: String, block: responseTaskF)
+```
+* api Response(응답)의 key와 할 일 등록
+* responseTaskF = (response:ChResponse, taskArg:List<String>)-> Boolean
+* 참고 ChResponse 메서드, 변수 : header(), body, byte
+```kt
+Ch.net.apiResponseTask("network"){res,_->res.body != null}
+```
+```kt
+Ch.net.apiResponseTask("pkey"){ res, _ ->
+    res.header("pkey")?.let{
+        App.pkey = App.setPkey(it)
+    }
+    true
+}
+```
+
+### Ch.net.get()
+```kt
+Ch.net.get(k: String):Api?
+```
+* Api를 key로 찾음
+
+### Ch.net.add()
+```kt
+Ch.net.add(k:String, api:Api)
+```
+* Api를 추가함
+
+### Ch.net.remove()
+```kt
+Ch.net.remove(k:String)
+```
+* 해당 key를 가진 Api를 삭제함
+
+### Ch.net.api()
+```kt
+Ch.net.api(key:String, vararg arg:Pair<String, Any>, block:(ChResponse)->Unit):Ch.ApiResult
+```
+* 해당 key를 가진 Api를 삭제함
+```kt
+val result = Ch.net.api("login", "userid" to InputId.userid, "pass" to InputPw.pass){
+    val user = it.result as User
+    it.header("authtoken")?.let{user.authtoken = it}
+    App.user = user
+    //Ch.sql.DB?.exec("se_add", user)
+    App.modalRouter.pop()
+    SigninVM.isLock = false
+}
+```
+```kt
+val result = Ch.net.api("gateway", "id" to Ch.res.ids){
+    Ch.res.load(it.result as JSONObject)
+    go()
+}
+if(result.isFail()){
+    Log.i("ch", result.msg )
+    go()
+}
+```
+```kt
+Ch.net.api("islogin") {
+    val json = it.result as JSONObject
+    App.isLoading(false)
+    if (json._int("islogin") == 1) App.router.push(Main, false)
+    else {
+        Signin.ok = {
+            App.router.push(Main, false)
+        }
+        App.modalRouter.push(Signin, false)
+    }
+}
+```
