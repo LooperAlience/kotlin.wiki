@@ -35,6 +35,7 @@ Ch.sql.addProvider(k:String, provider:prov)
 Ch.sql.db(key:String)
 ```
 * key로 db(DataBase 객체)를 가져옴
+* [DataBase의 메서드들](https://github.com/ChelaFramework/kotlin/wiki/sql#database)
 
 ```kt
 @JvmStatic lateinit var db:DataBase
@@ -131,3 +132,109 @@ ch_list--select id from ch_res
 Ch.sql.removeQuery(k:String)
 ```
 * 해당 key를 가진 쿼리를 삭제함
+
+
+## DataBase
+* DataBase 객체의 메서드들 
+
+### remove()
+```kt
+remove()
+```
+* 해당 DataBase 객체를 삭제함
+
+
+### exec()
+```kt
+exec(k: String, vararg arg:Pair<String, Any>):Int
+```
+* 해당 key의 쿼리를 실행함
+* 인자가 필요하면 Pair형("id" to v)으로 사용
+* 리턴 값은 쿼리가 실행되면 쿼리가 실행된 카운트. 없으면 0일 리턴된다.
+```kt
+db.exec("ch_remove", "id" to v)
+```
+```kt
+db.exec("ch_add", "id" to res.id, "contents" to res.toJSON())
+```
+
+
+### select()
+```kt
+select(k:String, isRecord:Boolean = false, vararg arg:Pair<String, Any>)
+select(k:String, vararg arg:Pair<String, Any>, block:()->T)
+```
+* 해당 key의 쿼리를 실행하고 쿼리 결과 값을 받음
+* isRecord : 결과 값이 Record형이 필요할 때(1개일 때)
+* 인자가 필요하면 Pair형("id" to v)으로 사용
+
+```kt
+db = ChSql.db("ch")
+//ch_get--select id,contents from ch_res;
+db.select("ch_get")?.forEach { _, arr ->
+    val v = arr.map { "$it" }
+    _try { JSONObject(v[1]) }?.let { Res(v[0], it).set() }
+}
+```
+```kt
+//ch_list--select id from ch_res
+val ids:String get()= db.select("ch_list")?.rs?.joinToString(",") {"\"${it[0]}\""} ?: ""
+```
+```kt
+Ch.sql.db("seller")}?.let {
+    val v = it.select("se_get") { User() }
+}
+```
+
+### lastId()
+```kt
+lastId():Int
+```
+* last insert rowid를 리턴함
+* 결과값이 없을 때 -1을 리턴함
+
+### i()
+```kt
+i(k: String, vararg arg:Pair<String, Any>): Int
+```
+* 결과 값이 1개이고, 받을 타입을 알고 있을 때 사용
+
+```kt
+//ch_id--select count(*)from ch_res where id=@id:string@;
+if(db.i("ch_id", "id" to res.id) == 0){
+    //ch_add--insert into ch_res(id,contents)values(@id:string@,@contents:string@);
+    db.exec("ch_add", "id" to res.id, "contents" to res.toJSON())
+    res.set()
+}
+```
+
+### l()
+```kt
+i(k: String, vararg arg:Pair<String, Any>): Long
+```
+* 결과 값이 1개이고, 받을 타입을 알고 있을 때 사용
+
+### d()
+```kt
+d(k: String, vararg arg:Pair<String, Any>): Double
+```
+* 결과 값이 1개이고, 받을 타입을 알고 있을 때 사용
+
+
+### f()
+```kt
+f(k: String, vararg arg:Pair<String, Any>): Float
+```
+* 결과 값이 1개이고, 받을 타입을 알고 있을 때 사용
+
+
+### s()
+```kt
+s(k: String, vararg arg:Pair<String, Any>): String
+```
+* 결과 값이 1개이고, 받을 타입을 알고 있을 때 사용
+```kt
+//ch_getId--select contents from ch_res where id=@id:string@;
+_try{Res("", JSONObject(db.s("ch_getId", "id" to v))).remove()}
+```
+
