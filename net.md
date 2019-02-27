@@ -10,7 +10,7 @@
 * [Ch.net.http()](https://github.com/ChelaFramework/kotlin/wiki/net#chnethttp)
 * [Ch.net.isOn()](https://github.com/ChelaFramework/kotlin/wiki/net#chnetisOn)
 * [Ch.net.connectedType()](https://github.com/ChelaFramework/kotlin/wiki/net#chnetconnectedType)
-## ChHttp(ChHttpOk3)
+## ChHttp
 * [header()](https://github.com/ChelaFramework/kotlin/wiki/net#header)
 * [form()](https://github.com/ChelaFramework/kotlin/wiki/net#form)
 * [json()](https://github.com/ChelaFramework/kotlin/wiki/net#json)
@@ -186,8 +186,8 @@ Ch.net.connectedType(): Ch.Value
 * WIFI, MOBILE, NONE
 
 
-## ChHttpOk3(class)
-* ChHttpOk3메서드
+## ChHttp(class)
+* ChHttp 메서드
 
 ### header()
 ```kt
