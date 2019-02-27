@@ -27,7 +27,7 @@ Ch.net.apiRequestTask(key: String, block: requestTaskF)
 ```
 * Ch.net.api를 호스트 코드에서 실행하기전에 request에 처리해야 할 일들을 넣어줌(프로젝트를 하기 전에 정의해줌)
 * requestTaskF = (http:ChHttp, arg:MutableList<Pair<String, Any>>, taskArg:List<String>)->Boolean
-* 참고 ChHttp 메서드 : header, from, json, body, file, send
+* [참고 ChHttp 메서드](https://github.com/ChelaFramework/kotlin/wiki/net#chhttpok3class) : header, from, json, body, file, send
 ```kt
 Ch.net.apiRequestTask("akey"){http, _, _->
     val a = Ch.crypto.aesKey()
