@@ -17,7 +17,7 @@
 ```kt
 Ch.thread.flushAll()
 ```
-* 
+* 대기중인 작업은 취소시키고, 이미 running인 작업도 가능하면 중단시킨다.
 
 
 ### Ch.thread.isMain()
