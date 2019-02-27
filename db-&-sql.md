@@ -1,23 +1,23 @@
 ### sql[목차]
 ## Ch.sql
-* [Ch.sql.addProvider()](https://github.com/ChelaFramework/kotlin/wiki/sql#chsqladdProvider)
-* [Ch.sql.db()](https://github.com/ChelaFramework/kotlin/wiki/sql#chsqldb)
-* [Ch.sql.addDb()](https://github.com/ChelaFramework/kotlin/wiki/sql#chsqladdDb)
-* [Ch.sql.removeDb()](https://github.com/ChelaFramework/kotlin/wiki/sql#chsqlremoveDb)
-* [Ch.sql.getQuery()](https://github.com/ChelaFramework/kotlin/wiki/sql#chsqlgetQuery)
-* [Ch.sql.addQuery()](https://github.com/ChelaFramework/kotlin/wiki/sql#chsqladdQuery)
-* [Ch.sql.removeQuery()](https://github.com/ChelaFramework/kotlin/wiki/sql#chsqlremoveQuery)
+* [Ch.sql.addProvider()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqladdProvider)
+* [Ch.sql.db()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqldb)
+* [Ch.sql.addDb()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqladdDb)
+* [Ch.sql.removeDb()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqlremoveDb)
+* [Ch.sql.getQuery()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqlgetQuery)
+* [Ch.sql.addQuery()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqladdQuery)
+* [Ch.sql.removeQuery()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqlremoveQuery)
 
 ## DataBase
-* [remove()](https://github.com/ChelaFramework/kotlin/wiki/sql#remove)
-* [exec()](https://github.com/ChelaFramework/kotlin/wiki/sql#exec)
-* [select()](https://github.com/ChelaFramework/kotlin/wiki/sql#select)
-* [lastId()](https://github.com/ChelaFramework/kotlin/wiki/sql#lastId)
-* [i()](https://github.com/ChelaFramework/kotlin/wiki/sql#i)
-* [l()](https://github.com/ChelaFramework/kotlin/wiki/sql#l)
-* [d()](https://github.com/ChelaFramework/kotlin/wiki/sql#d)
-* [f()](https://github.com/ChelaFramework/kotlin/wiki/sql#f)
-* [s()](https://github.com/ChelaFramework/kotlin/wiki/sql#s)
+* [remove()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#remove)
+* [exec()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#exec)
+* [select()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#select)
+* [lastId()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#lastId)
+* [i()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#i)
+* [l()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#l)
+* [d()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#d)
+* [f()](https://github.com/ChelaFramework/kotlin/wiki/sdb-%26-sqll#f)
+* [s()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#s)
 
 
 ## Ch.sql
@@ -35,7 +35,7 @@ Ch.sql.addProvider(k:String, provider:prov)
 Ch.sql.db(key:String)
 ```
 * key로 db(DataBase 객체)를 가져옴
-* [DataBase의 메서드들](https://github.com/ChelaFramework/kotlin/wiki/sql#database)
+* [DataBase의 메서드들](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#database)
 
 ```kt
 @JvmStatic lateinit var db:DataBase
