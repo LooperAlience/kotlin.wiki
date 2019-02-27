@@ -90,6 +90,10 @@ val result = Ch.net.api("login", "userid" to InputId.userid, "pass" to InputPw.p
     App.modalRouter.pop()
     SigninVM.isLock = false
 }
+if(result.isFail()){
+    Signin.alert(Ch.i18n["signin.failed"])
+    SigninVM.isLock = false
+}
 ```
 ```kt
 val result = Ch.net.api("gateway", "id" to Ch.res.ids){
