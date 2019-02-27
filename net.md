@@ -10,6 +10,13 @@
 * [Ch.net.http()](https://github.com/ChelaFramework/kotlin/wiki/net#chnethttp)
 * [Ch.net.isOn()](https://github.com/ChelaFramework/kotlin/wiki/net#chnetisOn)
 * [Ch.net.connectedType()](https://github.com/ChelaFramework/kotlin/wiki/net#chnetconnectedType)
+## ChHttp(ChHttpOk3)
+* [header()](https://github.com/ChelaFramework/kotlin/wiki/net#header)
+* [form()](https://github.com/ChelaFramework/kotlin/wiki/net#form)
+* [json()](https://github.com/ChelaFramework/kotlin/wiki/net#json)
+* [body()](https://github.com/ChelaFramework/kotlin/wiki/net#body)
+* [send()](https://github.com/ChelaFramework/kotlin/wiki/net#send)
+
 
 ## Ch.net
 * 네트워크, api관련
@@ -173,3 +180,67 @@ Ch.net.connectedType(): Ch.Value
 ```
 * 네트워크의 상태를 리턴한다.
 * WIFI, MOBILE, NONE
+
+
+## ChHttpOk3(class)
+* ChHttpOk3메서드
+
+### header()
+```kt
+header(key:String, value:String): ChHttp
+```
+header에 추가
+```kt
+http.header("akey", (Ch.crypto.rsaEncrypt(a, App.pkey.second) + App.pkey.first).replace("\n", ""))
+```
+```kt
+http.header("authtoken", App.user.authtoken)
+```
+
+### form()
+```kt
+form(key:String, value:String): ChHttp
+```
+FormBody에 추가
+
+### json()
+```kt
+form(key:String, value:String): ChHttp
+```
+
+
+### body()
+```kt
+body(body:String): ChHttp 
+body(ByteArray): ChHttp 
+```
+* body
+```kt
+http.body(Ch.crypto.aesEncryptByte("${http.extra["body"]}", App.akey!!))
+```
+
+### file()
+```kt
+file(key:String, filename:String, mine:String, file:ByteArray): ChHttp 
+```
+* file
+
+### send()
+```kt
+send(block:httpCallBack)
+```
+* send
+```kt
+Ch.net.http("GET", path).send{res ->
+    res.byte?.let { data ->
+        if(f.createNewFile()) FileOutputStream(f).use{
+            it.write(data)
+        }
+        addFont(k, f)
+        fonts[k]?.let{font->fontListener[k]?.let{
+            it.forEach{it(font)}}
+            fontListener.remove(k)
+        }
+    }
+}
+```
