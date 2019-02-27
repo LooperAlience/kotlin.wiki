@@ -81,6 +81,7 @@ Ch.net.api(key:String, vararg arg:Pair<String, Any>, block:(ChResponse)->Unit):C
 ```
 * 해당 키를 가진 Api를 실행하고 통신함. arg를 보내고 response(ChResponse)를 받고 할 일을 적을 수 있고 결과 값은 Ch.ApiResult로 받음
 * Ch.ApiResult로 받으면 isFail()메서드로 통신이 fail인지 아닌지 알 수 있음
+* apiRequestTask, apiResponseTask에 등록된 Task들이 통신하면서 자동으로 실행됨
 ```kt
 val result = Ch.net.api("login", "userid" to InputId.userid, "pass" to InputPw.pass){
     val user = it.result as User
