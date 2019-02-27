@@ -119,3 +119,57 @@ Ch.net.api("islogin") {
     }
 }
 ```
+
+
+### Ch.net.http()
+```kt
+Ch.net.http(method:String, url:String): ChHttp
+```
+* 해당 프로젝트에서 사용하는 api가 아닌 단순히 http통신만 하고 싶은 경우 사용한다.
+* method : "GET" or "POST"
+* 참고 ChHttp 메서드 : header, from, json, body, file, send
+
+```kt
+ChNet.http("GET", path).send{res ->
+    res.byte?.let { data ->
+        if(f.createNewFile()) FileOutputStream(f).use{
+            it.write(data)
+        }
+        addFont(k, f)
+        fonts[k]?.let{font->fontListener[k]?.let{
+            it.forEach{it(font)}}
+            fontListener.remove(k)
+        }
+    }
+}
+```
+
+
+### Ch.net.isOn()
+```kt
+Ch.net.isOn(): Boolean
+```
+* 네트워크가 사용 가능한 상태인지 여부를 리턴한다.
+
+```kt
+if(Ch.net.isOn()){
+    App.isLoading(true)
+    Log.i("ch", "Ch.res.ids - ${Ch.res.ids}")
+    val result = Ch.net.api("gateway", "id" to Ch.res.ids){
+        Ch.res.load(it.result as JSONObject)
+        go()
+    }
+    ...
+}
+```
+```kt
+if(!Ch.net.isOn()) Signin.alert(Ch.i18n["alert.disconnect"])
+```
+
+
+### Ch.net.connectedType()
+```kt
+Ch.net.connectedType(): Ch.Value
+```
+* 네트워크의 상태를 리턴한다.
+* WIFI, MOBILE, NONE
