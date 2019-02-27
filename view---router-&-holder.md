@@ -45,7 +45,7 @@ val router = Ch.router(groupBase)
 ```kt
 restore()
 ```
-* Hoder 복원
+* Holder 복원
 ```kt
 router.restore()
 ```
