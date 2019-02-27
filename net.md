@@ -17,10 +17,10 @@
 * [body()](https://github.com/ChelaFramework/kotlin/wiki/net#body)
 * [send()](https://github.com/ChelaFramework/kotlin/wiki/net#send)
 ## ChResponse
-* [result](https://github.com/ChelaFramework/kotlin/wiki/net#byte)
-* [body](https://github.com/ChelaFramework/kotlin/wiki/net#byte)
+* [result](https://github.com/ChelaFramework/kotlin/wiki/net#result)
+* [body](https://github.com/ChelaFramework/kotlin/wiki/net#body)
 * [byte](https://github.com/ChelaFramework/kotlin/wiki/net#byte)
-* [header()](https://github.com/ChelaFramework/kotlin/wiki/net#header)
+* [header()](https://github.com/ChelaFramework/kotlin/wiki/net#header--chresponse)
 
 ## Ch.net
 * 네트워크, api관련
@@ -249,7 +249,35 @@ Ch.net.http("GET", path).send{res ->
 }
 ```
 
-## ChResponse
+
+
+
+## ChResponse(class)
+* Response 클래스
+
+
+### result
+```kt
+result:Any
+```
+* response의 데이터를 받음
+
+```kt
+// it이 ChResponse
+val result = Ch.net.api("login", "userid" to InputId.userid, "pass" to InputPw.pass){
+    val user = it.result as User
+    it.header("authtoken")?.let{user.authtoken = it}
+    ...
+}
+```
+```kt
+// it이 ChResponse
+Ch.net.api("islogin") {
+    val json = it.result as JSONObject
+    App.isLoading(false)
+    if (json._int("islogin") == 1) App.router.push(Main, false)
+}
+```
 
 ### byte
 ```kt
@@ -283,28 +311,6 @@ body:String?
 Ch.net.apiResponseTask("network"){res,_->res.body != null}
 ```
 
-### result
-```kt
-result:Any
-```
-* response의 데이터를 받음
-
-```kt
-// it이 ChResponse
-val result = Ch.net.api("login", "userid" to InputId.userid, "pass" to InputPw.pass){
-    val user = it.result as User
-    it.header("authtoken")?.let{user.authtoken = it}
-    ...
-}
-```
-```kt
-// it이 ChResponse
-Ch.net.api("islogin") {
-    val json = it.result as JSONObject
-    App.isLoading(false)
-    if (json._int("islogin") == 1) App.router.push(Main, false)
-}
-```
 
 
 ### header() : ChResponse
