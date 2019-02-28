@@ -23,8 +23,8 @@
 * [String._notBlank()](https://github.com/ChelaFramework/kotlin/wiki/core#string_notBlank)
 * [String._split()](https://github.com/ChelaFramework/kotlin/wiki/core#string_split)
 ## List
-* [List<Pair<String, Any>>?._toString()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
-* [List<Pair<String, Any>>._stringify()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_pop)
+* [List<Pair<String, Any>>?._toString()](https://github.com/ChelaFramework/kotlin/wiki/core#listpairstring-any_tostring)
+* [List<Pair<String, Any>>._stringify()](https://github.com/ChelaFramework/kotlin/wiki/core#listpairstring-any_stringify)
 ## MutableList
 * [MutableList<T>._shift()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
 * [MutableList<T>._pop()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_pop)
@@ -202,4 +202,21 @@ String._split(s:String):List<String>
 ### List<Pair<String, Any>>?._toString()
 ```kt
 List<Pair<String, Any>>?._toString():String
+```
+* List를 String으로 바꿈(k:v,k:v,k:v...)형태임
+```kt
+(it as JSONObject)._long(arg[0])?.let{v->
+    val k = "${res.key}:${res.arg._toString()}"
+    timestamp[k]?.let{t -> if(v > t) timestamp[k] = v else false} ?:
+    run{timestamp[k] = v}
+}
+```
+
+### List<Pair<String, Any>>?._stringify()
+```kt
+List<Pair<String, Any>>?._stringify():String
+```
+* List를 String으로 바꿈(json)형태임
+```kt
+http.extra[EXTRA_JSON] = arg._stringify()
 ```
