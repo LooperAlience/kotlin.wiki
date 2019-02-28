@@ -85,6 +85,7 @@ Ch(this, "setting.json")
         "keyProvider":"base"
       }
     }
+  }
 }
 ```
 
