@@ -220,3 +220,57 @@ List<Pair<String, Any>>?._stringify():String
 ```kt
 http.extra[EXTRA_JSON] = arg._stringify()
 ```
+
+
+## MutableList
+### MutableList<T>._shift()
+```kt
+MutableList<T>._shift():T?
+```
+* 리스트의 첫 번째 리스트를 없앰
+```kt
+private val itemPool = mutableListOf<ChItem>()
+itemPool._shift() ?: ChItem()
+```
+
+### MutableList<T>._pop()
+```kt
+MutableList<T>._pop():T?
+```
+* 리스트의 마지막 리스트를 없앰
+```kt
+ChThread.main(Runnable {
+    base._pop(h, false)
+    stack._pop()
+    if (stack.isNotEmpty()) base._resume(stack.last(), true)
+})
+```
+
+### MutableList<T>._notEmpty()
+```kt
+MutableList<T>._notEmpty(block:(MutableList<T>)->Unit)
+```
+* 리스트가 비어있지 않으면 그 리스트를 가지고 block을 실행한다.
+
+### MutableList<T>._allStack()
+```kt
+MutableList<T>._allStack(block:(MutableList<T>)->Boolean)
+```
+* 리스트의 각각의 아이템을 돌면서 그 아이템으로 block를 실행하고 Boolean을 리턴한다.
+```kt
+stack._allStack{v, _->
+    if (holder === v) {
+        base._resume(holder, false)
+        false
+    } else {
+        base._pop(holder, true)
+        true
+    }
+}
+```
+
+### MutableList<T>._cutStack()
+```kt
+MutableList<T>._cutStack(block:(MutableList<T>)->Boolean)
+```
+* 리스트를 뒤에서부터 각각의 아이템을 돌면서 그 아이템으로 block를 실행하고 Boolean을 리턴한다.
