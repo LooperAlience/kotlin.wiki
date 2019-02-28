@@ -7,6 +7,10 @@
 ## ChReflect[목차]
 * [Ch.reflect.fields()](https://github.com/ChelaFramework/kotlin/wiki/core#chreflectfields)
 
+## statement[목차]
+* [_try()](https://github.com/ChelaFramework/kotlin/wiki/core#_try)
+* [_requiredNotNull()](https://github.com/ChelaFramework/kotlin/wiki/core#_try)
+
 ### Type 확장함수[목차]
 ## Boolean
 * [Boolean._true()](https://github.com/ChelaFramework/kotlin/wiki/core#chboolean_true)
