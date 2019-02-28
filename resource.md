@@ -5,10 +5,15 @@
 
 
 ## Ch.res
-* Ch 생성자에서 두번째 인자로 받은 path에서 각각 res처리(i18n, font, style, shape, api, ruleset, query, db)를 자동으로 한다.
-
+* Ch 생성자에서 두번째 인자로 받은 path에서 각각의 resource(i18n, font, style, shape, api, ruleset, query, db)가 처리된다.
+* 처음에 로컬파일에 있는 json을 읽어오고, 각각의 key(i18n, font, style, shape, api, ruleset, query, db)에따라 리소스가 Res형태로 생성되서 DB에 id와 내용이 들어가게 된다. 
+* DB에 저장될 때 지워질 것, 변경될 것, insert될 것들이 처리된다(덮어진다)
+* 인터넷이 사용이 안 되는 환경이면 이 로컬파일의 내용들로만 실행이 된다.
+* 호스트 코드에서 gateway로 선언한 api로 통신해서 json을 불러온다.
+* 
 ```kt
 //App.kt
+//Chela 의 invoke(application:Application, path:String = "")함수 실행
 Ch(this, "setting.json")
 ```
 ```kt
@@ -19,15 +24,15 @@ Ch(this, "setting.json")
       "gateway": {
         "url": "http://www.bsidesoft.com:9980/seller2/api/gateway",
         "method": "POST",
-        "requestTask":"akey|sheader|gateway|aes",
-        "responseTask":"pkey|aes|json|error|data",
-        "request":{
-          "id":{}
+        "requestTask": "akey|sheader|gateway|aes",
+        "responseTask": "pkey|aes|json|error|data",
+        "request": {
+          "id": {}
         }
       }
     },
     "i18n": {
-      "language":"en",
+      "language": "en",
       "footer": {
         "ver": 1,
         "isOne": "en",
@@ -46,8 +51,8 @@ Ch(this, "setting.json")
         "solid": "#ffffff"
       }
     },
-    "font":{
-      "nn":"https://www.bsidesoft.com/hika/nanum.png"
+    "font": {
+      "nn": "https://www.bsidesoft.com/hika/nanum.png"
     },
     "style": {
       "actionbar": {
@@ -59,35 +64,18 @@ Ch(this, "setting.json")
         "textSize": "12dp"
       }
     },
-    "ruleset":{
-	"se":{
-		"userid":"string|firstlower|lowernum|minLength[4]|maxLength[30]",
-		"useridInput":"string|firstlower|lowernum|maxLength[30]",
-		"pass":"string|noblank|minLength[4]|maxLength[30]",
-		"passInput":"string|noblank|maxLength[30]",
-		"name":"string|minLength[1]|maxLength[255]",
-		"email":"string|email|minLength[4]|maxLength[255]",
-		"phone":"string|maxLength[255]",
-		"authtoken":"string|maxLength[255]"
-	}
-    },
-    "query":{
-	"se_add":[
-	  "REPLACE into seller(userid,name,email,phone,authtoken)values(",
-	  "@userid:se.userid@, @name:se.name@, @email:se.email@, @phone:se.phone@, @authtoken:se.authtoken@)"
-	],
-	"se_get":"select userid,name,email,phone,authtoken,regdate from seller limit 1"
-    },
     "db": {
       "seller": {
         "isDefault": true,
-        "asset":"seller.mp4",
-        "keyProvider":"base"
+        "asset": "seller.mp4",
+        "keyProvider": "base"
       }
     }
   }
 }
 ```
+
+
 
 ### Ch.res.load()
 ```kt
@@ -106,5 +94,65 @@ if(Ch.net.isOn()){
         Log.i("ch", result.msg )
         go()
     }
+}
+```
+```kt
+//http://www.bsidesoft.com:9980/seller2/api/gateway의 내용
+{
+  "data": {
+    "remove": [
+      "old1",
+      "odl2"
+    ],
+    "gateway#1": {
+      "api": {
+        "base": "https://seller2.bsidesoft.com/",
+        "islogin": {
+          "url": "/api/?member/islogin",
+          "method": "POST",
+          "requestTask": "sheader",
+          "responseTask": "json|data",
+          "request": {
+            "authtoken": {}
+          }
+        },
+        "login": {
+          "url": "/api/?member/signin",
+          "method": "POST",
+          "requestTask": "sheader|jsonBody",
+          "responseTask": "json|authtoken|error|data[us.slab.seller.vo.User]",
+          "request": {
+            "userid": {
+              "name": "userid",
+              "rules": "se.userid"
+            },
+            "pass": {
+              "name": "userpw",
+              "rules": "se.pass"
+            }
+          }
+        }
+      },
+      "ruleset": {
+        "se": {
+          "userid": "string|firstlower|lowernum|minLength[4]|maxLength[30]",
+          "useridInput": "string|firstlower|lowernum|maxLength[30]",
+          "pass": "string|noblank|minLength[4]|maxLength[30]",
+          "passInput": "string|noblank|maxLength[30]",
+          "name": "string|minLength[1]|maxLength[255]",
+          "email": "string|email|minLength[4]|maxLength[255]",
+          "phone": "string|maxLength[255]",
+          "authtoken": "string|maxLength[255]"
+        }
+      },
+      "query": {
+        "se_add": [
+          "REPLACE into seller(userid,name,email,phone,authtoken)values(",
+          "@userid:se.userid@, @name:se.name@, @email:se.email@, @phone:se.phone@, @authtoken:se.authtoken@)"
+        ],
+        "se_get": "select userid,name,email,phone,authtoken,regdate from seller limit 1"
+      }
+    }
+  }
 }
 ```
