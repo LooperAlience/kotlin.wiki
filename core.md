@@ -1,13 +1,10 @@
-### Date[목차]
-## ChDate
+## ChDate[목차]
 * [Ch.date.offset()](https://github.com/ChelaFramework/kotlin/wiki/core#chdateoffset)
 
-### Math[목차]
-## ChMath
+## ChMath[목차]
 * [Ch.math.rand()](https://github.com/ChelaFramework/kotlin/wiki/core#chmathrand)
 
-### Reflect[목차]
-## ChReflect
+## ChReflect[목차]
 * [Ch.reflect.fields()](https://github.com/ChelaFramework/kotlin/wiki/core#chreflectfields)
 
 ### Type 확장함수[목차]
