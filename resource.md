@@ -6,20 +6,13 @@
 
 ## resource 수동으로 만들기
 * ### i18n [Ch.i18n.add()]()
-### font
-* [Ch.style.addFont()]()
-### style
-* [Ch.style.add()]()
-### shape
-* [Ch.drawable.shape()]()
-### api
-* [Ch.net.add()](https://github.com/ChelaFramework/kotlin/wiki/net#chnetadd)
-### ruleset
-* [Ch.ruleset.add()]()
-### query
-* [Ch.sql.addDb()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqladdDb)
-### db
-* [Ch.sql.addQuery()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqladdquery)
+* ### font [Ch.style.addFont()]()
+* ### style [Ch.style.add()]()
+* ### shape [Ch.drawable.shape()]()
+* ### api [Ch.net.add()](https://github.com/ChelaFramework/kotlin/wiki/net#chnetadd)
+* ### ruleset [Ch.ruleset.add()]()
+* ### query [Ch.sql.addDb()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqladdDb)
+* ### db [Ch.sql.addQuery()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqladdquery)
 
 ### resource 초기 셋팅
 * Ch 생성자에서 두번째 인자로 받은 path에서 각각의 resource(i18n, font, style, shape, api, ruleset, query, db)가 처리된다.
