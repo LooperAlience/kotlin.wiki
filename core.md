@@ -32,7 +32,7 @@
 * [MutableList<T>._allStack()](https://github.com/ChelaFramework/kotlin/wiki/core#mutablelist_allStack)
 * [MutableList<T>._cutStack()](https://github.com/ChelaFramework/kotlin/wiki/core#mutablelist_cutStack)
 ## MutableMap
-* [Map<K, V>._toJSON()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [Map<K, V>._toJSON()](https://github.com/ChelaFramework/kotlin/wiki/core#mapk-v_tojson)
 ## JSONArray
 * [JSONArray._for()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
 * [JSONArray._toList()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
