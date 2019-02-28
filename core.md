@@ -11,7 +11,7 @@
 * [_try()](https://github.com/ChelaFramework/kotlin/wiki/core#_try)
 * [_requiredNotNull()](https://github.com/ChelaFramework/kotlin/wiki/core#_requirednotnull)
 
-### Type 확장함수[목차]
+# Type 확장함수[목차]
 ## Boolean
 * [Boolean._true()](https://github.com/ChelaFramework/kotlin/wiki/core#chboolean_true)
 * [Boolean._false()](https://github.com/ChelaFramework/kotlin/wiki/core#chboolean_false)
@@ -120,5 +120,16 @@ _try{Ch.sql.db("seller")}?.let {
 _requiredNotNull(vararg v:Any?, block:()->Unit)
 ```
 
+# Type 확장함수[목차]
+## Boolean
+### Boolean._true()
+```kt
+Boolean._true(block:()->Unit)
+```
+* inline함수
 
-
+### Boolean._false()
+```kt
+Boolean._false(block:()->Unit)
+```
+* inline함수
