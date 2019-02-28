@@ -81,7 +81,9 @@ Ch(this, "setting.json")
 ```kt
 Ch.res.load(res:JSONObject)
 ```
-* 
+* Resource json을 불러온다.
+* 각각의 key(i18n, font, style, shape, api, ruleset, query, db)에따라 리소스가 Res형태로 생성되서 DB에 id와 내용이 들어가게 된다. 
+* 원래 있던 id면 덮어써진다.
 ```kt
 if(Ch.net.isOn()){
     App.isLoading(true)
