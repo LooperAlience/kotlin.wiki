@@ -1,5 +1,5 @@
 ### resource[목차]
-* [resource 초기 셋팅](https://github.com/ChelaFramework/kotlin/wiki/resource#chresload)
+* [resource 초기 셋팅](https://github.com/ChelaFramework/kotlin/wiki/resource#resource-초기-셋팅)
 ## Ch.res
 * [Ch.res.load()](https://github.com/ChelaFramework/kotlin/wiki/resource#chresload)
 
