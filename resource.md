@@ -6,7 +6,7 @@
 
 ## Ch.res
 * Ch 생성자에서 두번째 인자로 받은 path에서 각각의 resource(i18n, font, style, shape, api, ruleset, query, db)가 처리된다.
-* 처음에 로컬파일에 있는 json을 읽어오고, 각각의 key(i18n, font, style, shape, api, ruleset, query, db)에따라 리소스가 Res형태로 생성되서 DB에 id와 내용이 들어가게 된다. 
+* 처음에 로컬파일에 있는 json을 읽어오고, 각각의 resource(i18n, font, style, shape, api, ruleset, query, db)에따라 리소스가 Res형태로 생성되서 DB에 id와 내용이 들어가게 된다. 
 * DB에 저장될 때 지워질 것, 변경될 것, insert될 것들이 처리된다(덮어진다)
 * 인터넷이 사용이 안 되는 환경이면 이 로컬파일의 내용들로만 실행이 된다.
 * 호스트 코드에서 gateway로 선언한 api로 통신해서 json을 불러온다. * [아래 Ch.res.load() 참고](https://github.com/ChelaFramework/kotlin/wiki/resource#chresload)
@@ -18,6 +18,7 @@ Ch(this, "setting.json")
 ```
 ```kt
 // setting.json
+// "inited"가 db에 저장될 때의 key
 {
   "inited": {
     "api": {
@@ -82,29 +83,17 @@ Ch(this, "setting.json")
 Ch.res.load(res:JSONObject)
 ```
 * Resource json을 불러온다.
-* 각각의 key(i18n, font, style, shape, api, ruleset, query, db)에따라 리소스가 Res형태로 생성되서 DB에 id와 내용이 들어가게 된다. 
-* 원래 있던 id면 덮어써진다.
-```kt
-if(Ch.net.isOn()){
-    App.isLoading(true)
-    Log.i("ch", "Ch.res.ids - ${Ch.res.ids}")
-    val result = Ch.net.api("gateway", "id" to Ch.res.ids){
-        Ch.res.load(it.result as JSONObject)
-        go()
-    }
-    if(result.isFail()){
-        Log.i("ch", result.msg )
-        go()
-    }
-}
-```
+* 각각의 Resource(i18n, font, style, shape, api, ruleset, query, db)에 따라 리소스가 Res형태로 생성되서 DB에 내용이 들어가게 된다. 
+* "remove"에 삭제할 key를 적어주면 해당하는 데이터는 다 지워준다.
+
 ```kt
 //http://www.bsidesoft.com:9980/seller2/api/gateway의 내용
+// "gateway#1"가 db에 저장될 때의 key
 {
   "data": {
     "remove": [
       "old1",
-      "odl2"
+      "old2"
     ],
     "gateway#1": {
       "api": {
@@ -156,5 +145,19 @@ if(Ch.net.isOn()){
       }
     }
   }
+}
+```
+```kt
+if(Ch.net.isOn()){
+    App.isLoading(true)
+    Log.i("ch", "Ch.res.ids - ${Ch.res.ids}")
+    val result = Ch.net.api("gateway", "id" to Ch.res.ids){
+        Ch.res.load(it.result as JSONObject)
+        go()
+    }
+    if(result.isFail()){
+        Log.i("ch", result.msg )
+        go()
+    }
 }
 ```
