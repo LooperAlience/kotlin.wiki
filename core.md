@@ -133,3 +133,73 @@ Boolean._true(block:()->Unit)
 Boolean._false(block:()->Unit)
 ```
 * inline함수
+
+## String
+### String._shift()
+```kt
+String._shift():String
+```
+* 맨 앞에 한 글자를 없앤다.
+```kt
+"abc"._shift() //bc
+```
+```kt
+var key = if(t == 'o') k else i.toString()
+return key._shift()
+```
+```kt
+if(updater == null) updater = mutableMapOf()
+updater?.put(k._shift(), v)
+```
+
+### String._pop()
+```kt
+String._pop():String
+```
+* 맨 뒤에 한 글자를 없앤다.
+```kt
+"abc"._pop() //ab
+```
+
+### String._firstUpper()
+```kt
+String._firstUpper():String
+```
+* 맨 앞 글자를 대문자로 만든다.
+```kt
+"abc"._firstUpper() //Abc
+```
+
+### String._firstLower()
+```kt
+String._firstLower():String
+```
+* 맨 앞 글자를 소문자로 만든다.
+```kt
+"ABC"._firstLower() //aBC
+```
+
+### String._notBlank()
+```kt
+String._notBlank(block:(String)->Unit)
+```
+* 빈 문자열이 아니면 그 문자열을 가지고 block을 실행한다.
+```kt
+c.v._shift()._notBlank{if(c.p != null) st += c.p.clone(v=it)}
+```
+
+
+### String._split()
+```kt
+String._split(s:String):List<String>
+```
+* 받은 문자열로 split한 후 각각 trim해서 List<String>으로 만든다.
+```kt
+"a-b-c-d"._split("-")
+```
+
+## List
+### List<Pair<String, Any>>?._toString()
+```kt
+List<Pair<String, Any>>?._toString():String
+```
