@@ -13,7 +13,7 @@
 * 이 내용으로 다시 DB에 저장될 때 지워질 것, 변경될 것, insert될 것들이 처리된다(덮어진다)
 ```kt
 //App.kt
-//Chela 의 invoke(application:Application, path:String = "")함수 실행
+//Ch(application:Application, path:String = "")
 Ch(this, "setting.json")
 ```
 ```kt
