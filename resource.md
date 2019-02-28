@@ -5,8 +5,8 @@
 * [Ch.res.load()](https://github.com/ChelaFramework/kotlin/wiki/resource#chresload)
 
 ## resource 수동으로 만들기
-* ### i18n [Ch.i18n.add()]()
-* ### font [Ch.style.addFont()]()
+* i18n [Ch.i18n.add()]()
+* font [Ch.style.addFont()]()
 * ### style [Ch.style.add()]()
 * ### shape [Ch.drawable.shape()]()
 * ### api [Ch.net.add()](https://github.com/ChelaFramework/kotlin/wiki/net#chnetadd)
