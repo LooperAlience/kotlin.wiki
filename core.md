@@ -13,15 +13,15 @@
 
 # Type 확장함수[목차]
 ## Boolean
-* [Boolean._true()](https://github.com/ChelaFramework/kotlin/wiki/core#chboolean_true)
-* [Boolean._false()](https://github.com/ChelaFramework/kotlin/wiki/core#chboolean_false)
+* [Boolean._true()](https://github.com/ChelaFramework/kotlin/wiki/core#boolean_true)
+* [Boolean._false()](https://github.com/ChelaFramework/kotlin/wiki/core#boolean_false)
 ## String
-* [String._shift()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
-* [String._pop()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_pop)
-* [String._firstUpper()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_firstUpper)
-* [String._firstLower()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_firstLower)
-* [String._notBlank()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_notBlank)
-* [String._split()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_split)
+* [String._shift()](https://github.com/ChelaFramework/kotlin/wiki/core#string_shift)
+* [String._pop()](https://github.com/ChelaFramework/kotlin/wiki/core#string_pop)
+* [String._firstUpper()](https://github.com/ChelaFramework/kotlin/wiki/core#string_firstUpper)
+* [String._firstLower()](https://github.com/ChelaFramework/kotlin/wiki/core#string_firstLower)
+* [String._notBlank()](https://github.com/ChelaFramework/kotlin/wiki/core#string_notBlank)
+* [String._split()](https://github.com/ChelaFramework/kotlin/wiki/core#string_split)
 ## List
 * [List<Pair<String, Any>>?._toString()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
 * [List<Pair<String, Any>>._stringify()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_pop)
