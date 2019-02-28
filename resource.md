@@ -58,6 +58,32 @@ Ch(this, "setting.json")
         "textColor": "#ffffff",
         "textSize": "12dp"
       }
+    },
+    "ruleset":{
+	"se":{
+		"userid":"string|firstlower|lowernum|minLength[4]|maxLength[30]",
+		"useridInput":"string|firstlower|lowernum|maxLength[30]",
+		"pass":"string|noblank|minLength[4]|maxLength[30]",
+		"passInput":"string|noblank|maxLength[30]",
+		"name":"string|minLength[1]|maxLength[255]",
+		"email":"string|email|minLength[4]|maxLength[255]",
+		"phone":"string|maxLength[255]",
+		"authtoken":"string|maxLength[255]"
+	}
+    },
+    "query":{
+	"se_add":[
+	  "REPLACE into seller(userid,name,email,phone,authtoken)values(",
+	  "@userid:se.userid@, @name:se.name@, @email:se.email@, @phone:se.phone@, @authtoken:se.authtoken@)"
+	],
+	"se_get":"select userid,name,email,phone,authtoken,regdate from seller limit 1"
+    },
+    "db": {
+      "seller": {
+        "isDefault": true,
+        "asset":"seller.mp4",
+        "keyProvider":"base"
+      }
     }
 }
 ```
