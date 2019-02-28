@@ -85,6 +85,40 @@ val r = Ch.math.rand(-37.0, 37.0)
 fields(cls: KClass<*>):Item
 ```
 
+## statement
+### _try()
+```kt
+_try(block:()->T)
+```
+* try catch 함수
+* inline함수
+```kt
+_try{Ch.model.jsonToModel(json, arg[0])}?.let{
+    res.result = it
+    return@ch true
+}
+```
+```kt
+_try{JSONObject("$v")}?.let{
+    res.extra[EXTRA_JSON] = it
+    res.result = it
+    true
+}
+```
+```kt
+_try{Ch.sql.db("seller")}?.let {
+    val v = it.select("se_get") { User() }
+    if (v.isNotEmpty()) {
+        App.user = v[0]
+        ...
+    }
+}
+```
+
+### _requiredNotNull()
+```kt
+_requiredNotNull(vararg v:Any?, block:()->Unit)
+```
 
 
 
