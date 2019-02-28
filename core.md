@@ -9,7 +9,7 @@
 
 ## statement[목차]
 * [_try()](https://github.com/ChelaFramework/kotlin/wiki/core#_try)
-* [_requiredNotNull()](https://github.com/ChelaFramework/kotlin/wiki/core#_try)
+* [_requiredNotNull()](https://github.com/ChelaFramework/kotlin/wiki/core#_requirednotnull)
 
 ### Type 확장함수[목차]
 ## Boolean
