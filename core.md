@@ -1,1 +1,89 @@
-a
+### Date[목차]
+## ChDate
+* [Ch.date.offset()](https://github.com/ChelaFramework/kotlin/wiki/core#chdateoffset)
+
+### Math[목차]
+## ChMath
+* [Ch.math.rand()](https://github.com/ChelaFramework/kotlin/wiki/core#chmathrand)
+
+### Reflect[목차]
+## ChReflect
+* [Ch.reflect.fields()](https://github.com/ChelaFramework/kotlin/wiki/core#chreflectfields)
+
+### Type 확장함수[목차]
+## Boolean
+* [Boolean._true()](https://github.com/ChelaFramework/kotlin/wiki/core#chboolean_true)
+* [Boolean._false()](https://github.com/ChelaFramework/kotlin/wiki/core#chboolean_false)
+## String
+* [String._shift()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [String._pop()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_pop)
+* [String._firstUpper()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_firstUpper)
+* [String._firstLower()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_firstLower)
+* [String._notBlank()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_notBlank)
+* [String._split()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_split)
+## List
+* [List<Pair<String, Any>>?._toString()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [List<Pair<String, Any>>._stringify()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_pop)
+## MutableList
+* [MutableList<T>._shift()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [MutableList<T>._pop()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_pop)
+* [MutableList<T>._notEmpty()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_pop)
+* [MutableList<T>._allStack()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_pop)
+* [MutableList<T>._cutStack()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_pop)
+## MutableMap
+* [Map<K, V>._toJSON()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+## JSONArray
+* [JSONArray._for()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._toList()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._get()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._forObject()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._forList()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._forString()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._forValue()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._mapValue()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._map()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._mapObject()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._mapString()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._list()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._object()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._array()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._string()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._int()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._long()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._float()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+* [JSONArray._double()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
+
+
+## ChDate
+* Date 대한 함수들 모음
+
+### Ch.date.offset()
+```kt
+Ch.date.offset():Int
+```
+* Date의 offset을 리턴함
+
+## ChMath
+* Math 대한 함수들 모음
+
+### Ch.math.rand()
+```kt
+Ch.math.rand(start:Int, end:Int):Int
+Ch.math.rand(start:Double, end:Double):Int
+```
+* start(포함)~end(포함)까지의 랜덤 수를 리턴함
+```kt
+val s = Ch.math.rand(1.5, 2.0)
+val a = Ch.math.rand(0.2, 0.5)
+val r = Ch.math.rand(-37.0, 37.0)
+```
+
+## ChReflect
+### Ch.reflect.fields()
+```kt
+fields(cls: KClass<*>):Item
+```
+
+
+
+
