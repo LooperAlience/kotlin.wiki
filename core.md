@@ -34,9 +34,11 @@
 ## MutableMap
 * [Map<K, V>._toJSON()](https://github.com/ChelaFramework/kotlin/wiki/core#mapk-v_tojson)
 ## JSONArray
+* [JSONArray._for()](https://github.com/ChelaFramework/kotlin/wiki/core#JSONArray_for)
+* [JSONArray._toList()](https://github.com/ChelaFramework/kotlin/wiki/core#JSONArray_tolist)
+* [JSONArray._get()](https://github.com/ChelaFramework/kotlin/wiki/core#JSONArray_get)
+## JSONObject
 * [JSONArray._for()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
-* [JSONArray._toList()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
-* [JSONArray._get()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
 * [JSONArray._forObject()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
 * [JSONArray._forList()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
 * [JSONArray._forString()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
@@ -285,3 +287,295 @@ Map<K, V>._toJSON():String
 ```kt
 map?._toJSON()
 ```
+
+
+
+## JSONArray
+### JSONArray._for()
+```kt
+JSONArray._for(block:(i:Int, v:T)->Unit)
+```
+* JSONArray를 돌면서 인덱스와, 아이템(i:Int, v:T)으로 각각 block을 실행한다.
+```kt
+res._array("remove")?._for<String>{ _, v->
+    _try{Res("", JSONObject(db.s("ch_getId", "id" to v))).remove()}
+    db.exec("ch_remove", "id" to v)
+}
+```
+
+### JSONArray._toList()
+```kt
+JSONArray._toList():List<T>?
+```
+* JSONArray를 List로 만든다.(Type으로)
+```kt
+when(it){
+    is String->it
+    is JSONArray -> it._toList<String>()?.joinToString(" ")
+    else->null
+}
+```
+```kt
+json.getJSONArray("error")._toList<JSONObject>()?.forEach{
+    when(it._string("method")){
+        "alert"-> AppVM.alert(it._string("message") ?: Ch.i18n["alert.error"], AppVM.lastScanned)
+    }
+}
+```
+
+
+### JSONArray._get()
+```kt
+JSONArray._get(idx:Int)
+```
+* JSONArray의 index로 해당 아이템을 리턴한다.
+
+
+## JSONObject
+
+### JSONObject._for()
+```kt
+JSONObject._for(key:String? = null, block:(key:String, v:Any)->Unit)
+```
+* JSONObject를 돌면서 key와 아이템(v:Any)으로 각각 block을 실행한다.
+```kt
+o._for{k, v ->
+    setter[k]?.let { s ->
+        @Suppress("UNCHECKED_CAST")
+        when (v) {
+            is JSONObject -> obj(v, (getter[k]?.call(target) as? Model) ?: throw Exception("invalid key $k"))
+            is JSONArray -> arr(v, (getter[k]?.call(target) as? MutableList<Any>) ?: throw Exception("invalid key $k"))
+            else -> s.call(target, v)
+        }
+    }
+}
+```
+
+### JSONObject._forObject()
+```kt
+JSONObject._forObject(key:String? = null, block:(key:String, v:JSONObject)->Unit)
+```
+* JSONObject를 돌면서 key와 아이템(obj:JSONObject)으로 각각 block을 실행한다.
+```kt
+res._forObject{k, obj->load(Res(k, obj))}
+```
+```kt
+v._object("data")?._forObject{k, obj->
+    val m = mutableMapOf<String, String>()
+    obj._forString{k, v->m[k] = v}
+    data[k] = m
+}
+```
+
+### JSONObject._forList()
+```kt
+JSONObject._forList(key:String? = null, block:(key:String, list:List<T>)->Unit)
+```
+* JSONObject를 돌면서 key와 아이템(list:List<T>)으로 각각 block을 실행한다.
+
+
+### JSONObject._forString()
+```kt
+JSONObject._forString(key:String? = null, block:(key:String, v:String)->Unit)
+```
+* JSONObject를 돌면서 key와 아이템(v:String)으로 각각 block을 실행한다.
+```kt
+obj._forString{k, v->m[k] = v}
+```
+```kt
+this._forString{key, v->block(v)?.let{map[key] = it}}
+```
+
+### JSONObject._forString()
+```kt
+JSONObject._forString(key:String? = null, block:(key:String, v:Any)->Unit)
+```
+* JSONObject를 돌면서 key와 아이템(v:Any)으로 각각 block을 실행한다.
+```kt
+obj._forValue { key, v ->
+    when(key.toLowerCase()) {
+        "strokewidth" -> {
+            if (v is Number) arg += Param.StrokeWidth(v.toInt())
+            else if (v is String) reV.num(v)?.let {arg += Param.StrokeWidth(it.toInt())}
+        }
+        "corner" -> {
+            if (v is Number) arg += Param.Corner(v.toFloat())
+            else if (v is String) reV.num(v)?.let {arg += Param.Corner(it.toFloat())}
+        }
+        "strokecolor" -> arg += Param.StrokeColor("$v")
+        "solid" -> arg += Param.Solid("$v")
+        else -> Param::class.sealedSubclasses.
+            find { it.simpleName?.toLowerCase() == key.toLowerCase() }?.
+            let {it.objectInstance}?.let{arg += it}
+    }
+}
+```
+
+### JSONObject._mapValue()
+```kt
+JSONObject._mapValue():Map<String, T>?
+```
+* JSONObject를 Map<String, T>형으로 변환한다.
+```kt
+private var map:Map<String, Any>? = v._mapValue() //v는 JSONObject
+```
+
+### JSONObject._map()
+```kt
+JSONObject._map(block:(Any)->T?):Map<String, T>?
+```
+* JSONObject를 Map<String, T>형으로 변환되고 돌면서 아이템(v:Any)으로 각각 block을 실행한다.
+```kt
+it._map{
+    when(it){ //it은 Any
+        is String->it
+        is JSONArray -> it._toList<String>()?.joinToString(" ")
+        else->null
+    }
+}
+```
+
+### JSONObject._mapObject()
+```kt
+JSONObject._mapObject(block:(JSONObject)->T?):Map<String, T>?
+```
+* JSONObject를 Map<String, T>형으로 변환되고 돌면서 아이템(v:JSONObject)으로 각각 block을 실행한다.
+```kt
+v._object("request")?._mapObject{ //it은 JSONObject
+    ApiRequest(
+        it._string("name"),
+        it._string("rules"),
+        it._string("task")?.split("|")?.map{it.trim()}
+    )
+}
+```
+
+
+
+### JSONObject._mapString()
+```kt
+JSONObject._mapString(block:(String)->T?):Map<String, T>?
+```
+* JSONObject를 Map<String, T>형으로 변환되고 돌면서 아이템(v:String)으로 각각 block을 실행한다.
+```kt
+it._mapString{Font(it)} //it은 String
+```
+
+
+### JSONObject._list()
+```kt
+JSONObject._list(vararg key:String):List<T>?
+```
+* JSONObject에서 특정 key를 가진 아이템을 List<T>형태로 리턴함
+```kt
+obj._list<String>("gradient")?.map{Color.parseColor(it)}?.let {
+    if(it.isNotEmpty()) arg += Param.Gradient(it.toIntArray())
+}
+```
+
+### JSONObject._get()
+```kt
+JSONObject._get(vararg key:String):Any?
+```
+* JSONObject에서 특정 key를 가진 아이템을 Any형태로 리턴함
+
+
+
+### JSONObject._object()
+```kt
+JSONObject._object(vararg key:String):JSONObject?
+```
+* JSONObject에서 특정 key를 가진 아이템을 JSONObject형태로 리턴함
+```kt
+v._object("data")?._forObject{k, obj->
+    val m = mutableMapOf<String, String>()
+    obj._forString{k, v->m[k] = v}
+    data[k] = m
+}
+```
+```kt
+it._object("data")?.let{json->
+    if(arg.size == 1){
+        _try{Ch.model.jsonToModel(json, arg[0])}?.let{
+            res.result = it
+            return@ch true
+        }
+    }else{
+        res.result = json
+        return@ch true
+    }
+}
+```
+
+### JSONObject._array()
+```kt
+JSONObject._array(vararg key:String):JSONArray?
+```
+* JSONObject에서 특정 key를 가진 아이템을 JSONArray형태로 리턴함
+```kt
+res._array("remove")?._for<String>{ _, v->
+    _try{Res("", JSONObject(db.s("ch_getId", "id" to v))).remove()}
+    db.exec("ch_remove", "id" to v)
+}
+```
+
+
+### JSONObject._string()
+```kt
+JSONObject._string(vararg key:String):String?
+```
+* JSONObject에서 특정 key를 가진 아이템을 String형태로 리턴함
+```kt
+v._string("id")?.let{id = it}
+```
+```kt
+it._string("language")?.let{ChI18n(it)}
+```
+```kt
+when(it._string("method")){
+    "alert"-> AppVM.alert(it._string("message") ?: Ch.i18n["alert.error"], AppVM.lastScanned)
+}
+```
+
+### JSONObject._int()
+```kt
+JSONObject._int(vararg key:String):Int?
+```
+* JSONObject에서 특정 key를 가진 아이템을 Int형태로 리턴함
+```kt
+if (json._int("islogin") == 1) App.router.push(Main, false)
+```
+
+### JSONObject._long()
+```kt
+JSONObject._long(vararg key:String):Long?
+```
+* JSONObject에서 특정 key를 가진 아이템을 Long형태로 리턴함
+```kt
+(it as JSONObject)._long(arg[0])?.let{v->
+    val k = "${res.key}:${res.arg._toString()}"
+    timestamp[k]?.let{t -> if(v > t) timestamp[k] = v else false} ?:
+    run{timestamp[k] = v}
+}
+```
+
+
+### JSONObject._float()
+```kt
+JSONObject._float(vararg key:String):Float?
+```
+* JSONObject에서 특정 key를 가진 아이템을 Float형태로 리턴함
+
+
+### JSONObject._double()
+```kt
+JSONObject._double(vararg key:String):Double?
+```
+* JSONObject에서 특정 key를 가진 아이템을 Float형태로 리턴함
+
+
+### JSONObject._boolean()
+```kt
+JSONObject._boolean(vararg key:String):Boolean?
+```
+* JSONObject에서 특정 key를 가진 아이템을 Float형태로 리턴함
