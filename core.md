@@ -227,7 +227,7 @@ http.extra[EXTRA_JSON] = arg._stringify()
 ```kt
 MutableList<T>._shift():T?
 ```
-* 리스트의 첫 번째 리스트를 없앰
+* 리스트의 첫 번째 아이템을 없앰
 ```kt
 private val itemPool = mutableListOf<ChItem>()
 itemPool._shift() ?: ChItem()
@@ -237,7 +237,7 @@ itemPool._shift() ?: ChItem()
 ```kt
 MutableList<T>._pop():T?
 ```
-* 리스트의 마지막 리스트를 없앰
+* 리스트의 마지막 아이템을 없앰
 ```kt
 ChThread.main(Runnable {
     base._pop(h, false)
