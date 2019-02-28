@@ -6,11 +6,9 @@
 
 ## Ch.res
 * Ch 생성자에서 두번째 인자로 받은 path에서 각각의 resource(i18n, font, style, shape, api, ruleset, query, db)가 처리된다.
-* 처음에 로컬파일에 있는 json을 읽어오고, 각각의 resource에 따라 리소스가 Res형태로 생성되서 DB에 id와 내용이 들어가게 된다. 
-* DB에 저장될 때 지워질 것, 변경될 것, insert될 것들이 처리된다(덮어진다)
+* 처음에 로컬파일에 있는 json을 읽어오고, 각각의 resource에 따라 리소스가 Res형태로 생성되서 DB에 id와 내용이 들어간다.
 * 인터넷이 사용이 안 되는 환경이면 이 로컬파일의 내용들로만 실행이 된다.
-* 호스트 코드에서 gateway로 선언한 api로 통신해서 json을 불러온다. * [아래 Ch.res.load() 참고](https://github.com/ChelaFramework/kotlin/wiki/resource#chresload)
-* 이 내용으로 다시 DB에 저장될 때 지워질 것, 변경될 것, insert될 것들이 처리된다(덮어진다)
+* 호스트 코드에서 gateway로 선언한 api로 통신해서 json을 불러오고 이 내용으로 리소스가 Res형태로 DB에 삭제, 변경, 추가된다. * [아래 Ch.res.load() 참고](https://github.com/ChelaFramework/kotlin/wiki/resource#chresload)
 ```kt
 //App.kt
 //Ch(application:Application, path:String = "")
