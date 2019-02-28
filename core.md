@@ -26,11 +26,11 @@
 * [List<Pair<String, Any>>?._toString()](https://github.com/ChelaFramework/kotlin/wiki/core#listpairstring-any_tostring)
 * [List<Pair<String, Any>>._stringify()](https://github.com/ChelaFramework/kotlin/wiki/core#listpairstring-any_stringify)
 ## MutableList
-* [MutableList<T>._shift()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
-* [MutableList<T>._pop()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_pop)
-* [MutableList<T>._notEmpty()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_pop)
-* [MutableList<T>._allStack()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_pop)
-* [MutableList<T>._cutStack()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_pop)
+* [MutableList<T>._shift()](https://github.com/ChelaFramework/kotlin/wiki/core#mutablelist_shift)
+* [MutableList<T>._pop()](https://github.com/ChelaFramework/kotlin/wiki/core#mutablelist_pop)
+* [MutableList<T>._notEmpty()](https://github.com/ChelaFramework/kotlin/wiki/core#mutablelist_notEmpty)
+* [MutableList<T>._allStack()](https://github.com/ChelaFramework/kotlin/wiki/core#mutablelist_allStack)
+* [MutableList<T>._cutStack()](https://github.com/ChelaFramework/kotlin/wiki/core#mutablelist_cutStack)
 ## MutableMap
 * [Map<K, V>._toJSON()](https://github.com/ChelaFramework/kotlin/wiki/core#chstring_shift)
 ## JSONArray
