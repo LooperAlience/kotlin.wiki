@@ -60,7 +60,7 @@ Ch(this, "setting.json")
       }
     }
 }
-```kt
+```
 
 ### Ch.res.load()
 ```kt
