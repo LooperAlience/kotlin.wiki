@@ -274,3 +274,14 @@ stack._allStack{v, _->
 MutableList<T>._cutStack(block:(MutableList<T>)->Boolean)
 ```
 * 리스트를 뒤에서부터 각각의 아이템을 돌면서 그 아이템으로 block를 실행하고 Boolean을 리턴한다.
+
+
+## MutableMap
+### Map<K, V>._toJSON()
+```kt
+Map<K, V>._toJSON():String
+```
+* Map을 json형식으로 바꿈
+```kt
+map?._toJSON()
+```
