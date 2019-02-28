@@ -1,10 +1,11 @@
 ### resource[목차]
+* [resource 초기 셋팅](https://github.com/ChelaFramework/kotlin/wiki/resource#chresload)
 ## Ch.res
 * [Ch.res.load()](https://github.com/ChelaFramework/kotlin/wiki/resource#chresload)
 
 
 
-## Ch.res
+### resource 초기 셋팅
 * Ch 생성자에서 두번째 인자로 받은 path에서 각각의 resource(i18n, font, style, shape, api, ruleset, query, db)가 처리된다.
 * 처음에 로컬파일에 있는 json을 읽어오고, 각각의 resource에 따라 리소스가 Res형태로 생성되서 DB에 id와 내용이 들어간다.
 * 인터넷이 사용이 안 되는 환경이면 이 로컬파일의 내용들로만 실행이 된다.
@@ -75,7 +76,7 @@ Ch(this, "setting.json")
 ```
 
 
-
+## Ch.res
 ### Ch.res.load()
 ```kt
 Ch.res.load(res:JSONObject)
