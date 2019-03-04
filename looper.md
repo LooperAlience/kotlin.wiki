@@ -48,6 +48,15 @@ App.looper{
     }
 }
 ```
+```kt
+looper{
+    time = 350
+    ended = {base.pop(this@Step1HD)}
+    block = {
+        Ch.prop.view.x(view, it.backIn(0.0, w))
+    }
+}
+```
 
 ## ChItem(class)
 * easing처리를 하는 클래스
