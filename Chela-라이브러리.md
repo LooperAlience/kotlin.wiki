@@ -1,8 +1,8 @@
 ## Chela 초기 셋팅
-* [Ch()](https://github.com/ChelaFramework/kotlin/wiki/Chela초기셋팅#ch)
+* [Ch()](https://github.com/ChelaFramework/kotlin/wiki/Chela라이브러리#ch)
 
 
-## Chela 초기 셋팅
+## Chela
 ### Ch()
 ```kt
 invoke(application:Application, path:String = "")
