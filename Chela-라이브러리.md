@@ -21,7 +21,11 @@ invoke(application:Application, path:String = "")
 * 참고 : [resource 초기 셋팅](https://github.com/ChelaFramework/kotlin/wiki/resource#resource-초기-셋팅)
 ```kt
 //App.kt
-Ch(this, "setting.json")
+Ch(this, "setting.json") //this는 Application
+```
+```kt
+//resource 초기 셋팅이 필요하지 않는 경우 path는 생략 가능
+Ch(this) //this는 Application
 ```
 
 
