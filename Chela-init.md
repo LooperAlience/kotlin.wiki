@@ -1,5 +1,3 @@
-## Chela 튜토리얼
-* 작성 예정
 ## Chela
 * [Ch()](https://github.com/ChelaFramework/kotlin/wiki/Chela라이브러리#ch)
 * [Ch.waitActivate()](https://github.com/ChelaFramework/kotlin/wiki/Chela라이브러리#chwaitActivate)
