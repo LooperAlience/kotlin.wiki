@@ -17,7 +17,7 @@
 * 처음에 로컬파일에 있는 json을 읽어오고, 각각의 resource에 따라 리소스가 Res형태로 생성되서 DB에 id와 내용이 들어간다.
 * 인터넷이 사용이 안 되는 환경이면 이 로컬파일의 내용들로만 실행이 된다.
 * 호스트 코드에서 gateway로 선언한 api로 통신해서 json을 불러오고 이 내용으로 리소스가 Res형태로 DB에 삭제, 변경, 추가된다. * [아래 Ch.res.load() 참고](https://github.com/ChelaFramework/kotlin/wiki/resource#chresload)
-* [참고 Ch init함수](https://github.com/ChelaFramework/kotlin/wiki/Chela-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC#ch)
+* [Chela init](https://github.com/ChelaFramework/kotlin/wiki/Chela-init)
 ```kt
 //App.kt
 //Ch(application:Application, path:String = "")
