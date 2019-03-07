@@ -123,7 +123,7 @@ ch_get--select id,contents from ch_res;
 ch_list--select id from ch_res
 """.split(";").forEach {
     val a = it.split("--")
-    ChSql.addQuery(a[0].trim(), a[1].trim())
+    Ch.sql.addQuery(a[0].trim(), a[1].trim())
 }
 ```
 
