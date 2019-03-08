@@ -48,7 +48,30 @@ local_list--select * from local_img
     Ch.sql.addQuery(a[0].trim(), a[1].trim())
 }
 Ch.sql.addDb("img", "local_img_create", null, "1234")
-Ch.sql.db("img").exec("local_remove_all")
+with(Ch.sql.db("img")){
+    exec("local_remove_all")
+    Ch.thread.pool(Runnable {
+        Ch.content.getImage(MediaStore.Images.Media._ID, false, MediaStore.Images.Media.DATA, MediaStore.Images.Media.DATE_ADDED)?.let{
+            if(it.count > 0 && it.moveToFirst()) {
+                val pathIdx = it.getColumnIndex(MediaStore.Images.Media.DATA)
+                val dateIdx = it.getColumnIndex(MediaStore.Images.Media.DATE_ADDED)
+                do {
+                    exec("local_add", "filePath" to it.getString(pathIdx), "fileDate" to it.getString(dateIdx))
+                } while (it.moveToNext())
+            }
+            it.close()
+        }
+        select("local_list")?.map{_,arr->Data("${arr[1]}", "${arr[2]}")}?.let {
+            Ch.thread.main(Runnable {
+                val adapter = ListAdapter(it)
+                scan?.let {
+                    it.view.findViewById<RecyclerView>(R.id.list).adapter = adapter
+                }
+                adapter.notifyDataSetChanged()
+            })
+        }
+    })
+}
 ```
 
 ```kt
