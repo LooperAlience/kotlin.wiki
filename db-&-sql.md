@@ -47,7 +47,7 @@ local_list--select * from local_img
     val a = it.split("--")
     Ch.sql.addQuery(a[0].trim(), a[1].trim())
 }
-Ch.sql.addDb("img", "local_img_create", null, null)
+Ch.sql.addDb("img", "local_img_create", null, "1234")
 Ch.sql.db("img").exec("local_remove_all")
 ```
 
