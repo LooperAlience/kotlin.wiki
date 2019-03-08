@@ -1,12 +1,13 @@
 ### sql[목차]
 ## Ch.sql
-* [Ch.sql.addProvider()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqladdProvider)
-* [Ch.sql.db()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqldb)
+
+* [Ch.sql.addQuery()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqladdQuery)
 * [Ch.sql.addDb()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqladdDb)
+* [Ch.sql.db()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqldb)
 * [Ch.sql.removeDb()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqlremoveDb)
 * [Ch.sql.getQuery()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqlgetQuery)
-* [Ch.sql.addQuery()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqladdQuery)
 * [Ch.sql.removeQuery()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqlremoveQuery)
+* [Ch.sql.addProvider()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#chsqladdProvider)
 
 ## DataBase
 * [remove()](https://github.com/ChelaFramework/kotlin/wiki/db-%26-sql#remove)
@@ -23,12 +24,45 @@
 ## Ch.sql
 * DB에 대한 처리
 
-### Ch.sql.addProvider()
-```kt
-Ch.sql.addProvider(k:String, provider:prov)
-```
-* provider를 추가
 
+### Ch.sql.addQuery()
+```kt
+Ch.sql.addQuery(k:String, body:String)
+```
+* 쿼리 key와 내용을 add함
+
+```kt
+"""
+ch_create--CREATE TABLE IF NOT EXISTS ch_res(
+    res_rowid INTEGER PRIMARY KEY AUTOINCREMENT,
+    id VARCHAR(255) NOT null,
+    contents TEXT NOT null,
+    UNIQUE(id)
+);
+ch_add--insert into ch_res(id,contents)values(@id:string@,@contents:string@);
+ch_id--select count(*)from ch_res where id=@id:string@;
+ch_remove--delete from ch_res where id=@id:string@;
+ch_getId--select contents from ch_res where id=@id:string@;
+ch_get--select id,contents from ch_res;
+ch_list--select id from ch_res
+""".split(";").forEach {
+    val a = it.split("--")
+    Ch.sql.addQuery(a[0].trim(), a[1].trim())
+}
+Ch.sql.addDb("ch", "ch_create", null, null)
+```
+
+
+### Ch.sql.addDb()
+```kt
+Ch.sql.addDb(k:String, create:String, assetPath:String?, pass:String?)
+```
+* db(DataBase 객체)를 추가함
+* create에 들어간 key는 addQuery로 넣은 쿼리의 해당 DB의 생성자 key(내용은 'CREATE TABLE IF NOT EXISTS ch_res...')
+
+```kt
+Ch.sql.addDb("ch", "ch_create", null, null)
+```
 
 ### Ch.sql.db()
 ```kt
@@ -66,17 +100,6 @@ _try{Ch.sql.db("seller")}?.let {
 ```
 
 
-### Ch.sql.addDb()
-```kt
-Ch.sql.addDb(k:String, create:String, assetPath:String?, pass:String?)
-```
-* db(DataBase 객체)를 추가함
-* create에 들어간 key는 addQuery로 넣은 쿼리의 해당 DB의 생성자 key(내용은 'CREATE TABLE IF NOT EXISTS ch_res...')
-
-```kt
-Ch.sql.addDb("ch", "ch_create", null, null)
-```
-
 
 ### Ch.sql.removeDb()
 ```kt
@@ -101,37 +124,23 @@ val it = Ch.sql.getQuery(key) ?: run {
 }
 ```
 
-### Ch.sql.addQuery()
-```kt
-Ch.sql.addQuery(k:String, body:String)
-```
-* 쿼리 key와 내용을 add함
-
-```kt
-"""
-ch_create--CREATE TABLE IF NOT EXISTS ch_res(
-    res_rowid INTEGER PRIMARY KEY AUTOINCREMENT,
-    id VARCHAR(255) NOT null,
-    contents TEXT NOT null,
-    UNIQUE(id)
-);
-ch_add--insert into ch_res(id,contents)values(@id:string@,@contents:string@);
-ch_id--select count(*)from ch_res where id=@id:string@;
-ch_remove--delete from ch_res where id=@id:string@;
-ch_getId--select contents from ch_res where id=@id:string@;
-ch_get--select id,contents from ch_res;
-ch_list--select id from ch_res
-""".split(";").forEach {
-    val a = it.split("--")
-    Ch.sql.addQuery(a[0].trim(), a[1].trim())
-}
-```
 
 ### Ch.sql.removeQuery()
 ```kt
 Ch.sql.removeQuery(k:String)
 ```
 * 해당 key를 가진 쿼리를 삭제함
+
+
+
+
+### Ch.sql.addProvider()
+```kt
+Ch.sql.addProvider(k:String, provider:prov)
+```
+* provider를 추가
+
+
 
 
 ## DataBase
