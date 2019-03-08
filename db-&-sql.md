@@ -1,3 +1,5 @@
+# *중요! db를 사용하려면 Gradle dependencies에 implementation 'net.zetetic:android-database-sqlcipher:3.5.8@aar' 를 추가해야 함
+
 ### sql[목차]
 ## Ch.sql
 
