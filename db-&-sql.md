@@ -33,6 +33,24 @@ Ch.sql.addQuery(k:String, body:String)
 
 ```kt
 """
+local_img_create--CREATE TABLE IF NOT EXISTS local_img(
+    rowid INTEGER PRIMARY KEY AUTOINCREMENT,
+    filePath VARCHAR(255) NOT null,
+    fileDate VARCHAR(255) NOT null
+);
+local_add--insert into local_img(filePath,fileDate)values(@filePath:string@,@fileDate:string@);
+local_remove_all--delete from local_img;
+local_list--select * from local_img
+""".split(";").forEach {
+    val a = it.split("--")
+    Ch.sql.addQuery(a[0].trim(), a[1].trim())
+}
+Ch.sql.addDb("img", "local_img_create", null, null)
+Ch.sql.db("img").exec("local_remove_all")
+```
+
+```kt
+"""
 ch_create--CREATE TABLE IF NOT EXISTS ch_res(
     res_rowid INTEGER PRIMARY KEY AUTOINCREMENT,
     id VARCHAR(255) NOT null,
