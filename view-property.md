@@ -287,6 +287,15 @@ Ch.prop.text.text(view: TextView, v:String)
 Ch.prop.text.text(v, "str") 
 ```
 
+### Ch.prop.text.html()
+```kt
+Ch.prop.text.html(view: TextView, v:String)
+```
+* Textview에 html 텍스트 설정
+```kt
+Ch.prop.text.html(v, "str") 
+```
+
 ### Ch.prop.text.textSize()
 ```kt
 Ch.prop.text.textSize(view: TextView, v: Number)
@@ -355,6 +364,15 @@ Ch.prop.text.hint(view: TextView, v: String)
 * Textview에 hint설정
 ```kt
 Ch.prop.text.hint(v, "hint") 
+```
+
+### Ch.prop.text.hintColor()
+```kt
+Ch.prop.text.hint(view: TextView, v: String)
+```
+* Textview에 hintColor설정
+```kt
+Ch.prop.text.hint(v, "#ff0000") 
 ```
 
 ### Ch.prop.text.maxLines()
