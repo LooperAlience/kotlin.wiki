@@ -27,11 +27,14 @@ App.looper(block:ItemDSL.()->Unit):Sequence
 * 메인 Thread에서 실행 처리
 * time(Int) : 시간(밀리세컨, 1000 -> 1초)
 * delay(Int) : 딜레이(밀리세컨, 1000 -> 1초)
-* loop(Int) : 반복(개)
+* loop(Int) : 반복(개), -1이면 무한루프
 * block((ChItem)->Unit)) : 실행할 내용
 * ended((ChItem)->Unit)) : 종료후 실행할 내용
 * isInfinity(Boolean) : 계속 루프하는지 여부
+* stop() : Loop를 종료함
+* isTurn : time마다 돌아오는 turn인지 체크(아래 예제 참고 할 것)
 * Return값 : Sequence(연산자 +나 next 메서드로 여러 개의 looper를 이을 수 있음. looper가 종료 후 다음 looper가 실행됨)
+* loop가 -1인 것과 isInfinity의 차이 : 둘 다 무한루프되지만 isInfinity는 isTurn이 없음. 계속 대기해야 되는 경우엔 isInfinity를 쓰고, 몇 초마다 어떤것을 해야할 경우에는 loop(-1)을 이용한다. 둘 다 stop을 호출하면 종료가 된다.
 ```kt
 App.looper{
     time = 500
