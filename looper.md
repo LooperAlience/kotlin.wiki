@@ -49,6 +49,17 @@ App.looper{
 }
 ```
 ```kt
+//무한 루프 & 1초마다 실행해야 할때(isTurn) & 무한루프의 종료(stop) 
+App.looper{
+    time = 1000
+    loop = -1
+    block = {
+        if(isStop) it.stop()
+        if(it.isTurn) renderSync()
+    }
+}
+```
+```kt
 looper{
     time = 350
     ended = {base.pop(this@Step1HD)}
