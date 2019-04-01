@@ -55,7 +55,10 @@ App.looper{
     loop = -1
     block = {
         if(isStop) it.stop()
-        if(it.isTurn) renderSync()
+        if(it.isTurn){
+           ///할일..
+           renderSync()
+        }
     }
 }
 ```
