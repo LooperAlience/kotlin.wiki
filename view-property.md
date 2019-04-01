@@ -24,7 +24,7 @@
 * [Ch.prop.layout.marginBottom()](https://github.com/ChelaFramework/kotlin/wiki/view-property#chproplayoutmarginBottom)
 ## Text
 * [Ch.prop.text.text()](https://github.com/ChelaFramework/kotlin/wiki/view-property#chproptexttext)
-* [Ch.prop.text.htmltext()](https://github.com/ChelaFramework/kotlin/wiki/view-property#chproptexthtmltext)
+* [Ch.prop.text.fromHtml()](https://github.com/ChelaFramework/kotlin/wiki/view-property#chproptextfromHtml)
 * [Ch.prop.text.textSize()](https://github.com/ChelaFramework/kotlin/wiki/view-property#chproptexttextSize)
 * [Ch.prop.text.textScaleX()](https://github.com/ChelaFramework/kotlin/wiki/view-property#chproptexttextScaleX)
 * [Ch.prop.text.lineSpacing()](https://github.com/ChelaFramework/kotlin/wiki/view-property#chproptextlineSpacing)
@@ -289,13 +289,13 @@ Ch.prop.text.text(view: TextView, v:String)
 Ch.prop.text.text(v, "str") 
 ```
 
-### Ch.prop.text.html()
+### Ch.prop.text.fromHtml()
 ```kt
-Ch.prop.text.html(view: TextView, v:String)
+Ch.prop.text.fromHtml(view: TextView, v:String)
 ```
 * Textview에 html 텍스트 설정
 ```kt
-Ch.prop.text.html(v, "str") 
+Ch.prop.text.fromHtml(v, "str") 
 ```
 
 ### Ch.prop.text.textSize()
