@@ -204,11 +204,11 @@ exec(k: String, vararg arg:Pair<String, Any>):Int
 * 인자가 필요하면 Pair형("id" to v)으로 사용
 * 리턴 값은 쿼리가 실행되면 쿼리가 실행된 카운트. 없으면 0일 리턴된다.
 ```kt
-val db = ChSql.db("ch")
+val db = Ch.sql.db("ch")
 db.exec("ch_remove", "id" to v)
 ```
 ```kt
-val db = ChSql.db("ch")
+val db = Ch.sql.db("ch")
 db.exec("ch_add", "id" to res.id, "contents" to res.toJSON())
 ```
 
