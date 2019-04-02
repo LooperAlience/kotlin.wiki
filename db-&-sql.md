@@ -94,7 +94,32 @@ ch_list--select id from ch_res
 }
 Ch.sql.addDb("ch", "ch_create", null, null)
 ```
-
+```kt
+"""
+image_temp_create--CREATE TABLE IF NOT EXISTS image_temp(
+    rowid INTEGER PRIMARY KEY AUTOINCREMENT,
+    id VARCHAR(10) NOT null,
+    image VARCHAR(255) NOT null,
+    date VARCHAR(10) NOT null,
+    time VARCHAR(10) NOT null,
+    inout VARCHAR(10) NOT null
+);
+image_temp_remove--delete from image_temp;
+image_temp_add--insert into image_temp(id,image,date,time,inout)values(@id:string@,@image:string@,@date:string@,@time:string@,@inout:string@);
+image_temp_update--update image_temp set image=@image:string@ where id='first';
+image_temp_update_etc--update image_temp set date=@date:string@,time=@time:string@,inout=@inout:string@ where id='first';
+image_temp_image--select image from image_temp LIMIT 1;
+image_temp_date--select date from image_temp LIMIT 1;
+image_temp_time--select time from image_temp LIMIT 1;
+image_temp_inout--select inout from image_temp LIMIT 1
+""".split(";").forEach {
+    val a = it.split("--")
+    Ch.sql.addQuery(a[0].trim(), a[1].trim())
+}
+Ch.sql.addDb("image_temp", "image_temp_create", null, "1234")
+Ch.sql.db("image_temp").exec("image_temp_remove")
+Ch.sql.db("image_temp").exec("image_temp_add", "id" to "first", "image" to "", "date" to "", "time" to "", "inout" to "")
+```
 
 ### Ch.sql.addDb()
 ```kt
