@@ -119,6 +119,7 @@ image_temp_inout--select inout from image_temp LIMIT 1
 Ch.sql.addDb("image_temp", "image_temp_create", null, "1234")
 Ch.sql.db("image_temp").exec("image_temp_remove")
 Ch.sql.db("image_temp").exec("image_temp_add", "id" to "first", "image" to "", "date" to "", "time" to "", "inout" to "")
+Ch.sql.db("staff").exec("staff_add", "image" to Ch.sql.db("image_temp").s("image_temp_image"), "name" to name, "rank" to rank)
 ```
 
 ### Ch.sql.addDb()
