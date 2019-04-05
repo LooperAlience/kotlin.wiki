@@ -9,6 +9,7 @@
 * [Ch.prop.event.focusableInTouchMode()](https://github.com/ChelaFramework/kotlin/wiki/view-property#chpropeventfocusableInTouchMode)
 * [Ch.prop.event.focus()](https://github.com/ChelaFramework/kotlin/wiki/view-property#chpropeventfocus)
 * [Ch.prop.event.textChanged()](https://github.com/ChelaFramework/kotlin/wiki/view-property#chpropeventtextchanged)
+* [Ch.prop.event.editorAction()](https://github.com/ChelaFramework/kotlin/wiki/view-property#chpropeventeditorAction)
 * [Ch.prop.event.down()](https://github.com/ChelaFramework/kotlin/wiki/view-property#chpropeventdown)
 * [Ch.prop.event.up()](https://github.com/ChelaFramework/kotlin/wiki/view-property#chpropeventup)
 * [Ch.prop.event.move()](https://github.com/ChelaFramework/kotlin/wiki/view-property#chpropeventmove)
@@ -150,6 +151,24 @@ val textChanged = object: Ch.OnTextChanged(){
     }
 }
 Ch.prop.event.textChanged(view, textChanged)
+```
+
+
+### Ch.prop.event.editorAction()
+```kt
+Ch.prop.event.editorAction(view: EditText, v:TextView.OnEditorActionListener)
+```
+* View에 OnEditorActionListener처리
+```kt
+val editorAction = TextView.OnEditorActionListener{
+     v, id, event ->  if(event?.action == KeyEvent.ACTION_DOWN) find<AppCompatEditText>(R.id.rank).requestFocus()
+    false
+}
+
+<androidx.appcompat.widget.AppCompatEditText
+        android:layout_width="269dp" android:layout_height="wrap_content" android:paddingLeft="12dp"
+        android:fontFamily="@font/opensansbold" app:fontFamily="@font/opensansbold" android:textStyle="bold" android:includeFontPadding="false"
+        android:textSize="25sp" android:textColor="@color/black" android:id="@+id/name" android:inputType="text" android:maxLines="1" android:tag="editorAction:@{StaffAddInfoVM.editorAction}"/>
 ```
 
 ### Ch.prop.event.down()
