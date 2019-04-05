@@ -166,9 +166,10 @@ val editorAction = TextView.OnEditorActionListener{
 }
 
 <androidx.appcompat.widget.AppCompatEditText
-        android:layout_width="269dp" android:layout_height="wrap_content" android:paddingLeft="12dp"
-        android:fontFamily="@font/opensansbold" app:fontFamily="@font/opensansbold" android:textStyle="bold" android:includeFontPadding="false"
-        android:textSize="25sp" android:textColor="@color/black" android:id="@+id/name" android:inputType="text" android:maxLines="1" android:tag="editorAction:@{StaffAddInfoVM.editorAction}"/>
+  android:layout_width="269dp" android:layout_height="wrap_content" android:paddingLeft="12dp"
+  android:fontFamily="@font/opensansbold" app:fontFamily="@font/opensansbold" android:textStyle="bold" android:includeFontPadding="false"
+  android:textSize="25sp" android:textColor="@color/black" android:id="@+id/name" android:inputType="text" android:maxLines="1" 
+android:tag="editorAction:@{StaffAddInfoVM.editorAction}"/>
 ```
 
 ### Ch.prop.event.down()
