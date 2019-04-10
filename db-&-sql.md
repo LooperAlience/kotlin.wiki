@@ -1,5 +1,5 @@
 * [중요] db를 사용하려면 Gradle dependencies에 implementation 'net.zetetic:android-database-sqlcipher:3.5.8@aar' 를 추가해야 함
-* 실제 db를 확인하고 싶을 경우 https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.10.1 (버전 3.10.1이어야 함)을 다운 받아서 Android Studio의 View > Tool Windows > Devicw File Explorer에서 data > data > android > 해당 패키지 > databases > 저장할 db를 선택하고 save As 한후 DB browser에서 '데이터베이스 열기' 모든파일 선택후 해당 db를 열고 확인 가능(!!단, Ch.sql.addDb에서 password가 null이 아니어야 확인 가능)
+* 실제 db를 확인하고 싶을 경우 https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.10.1 (버전 3.10.1이어야 함)을 다운 받아서 Android Studio의 View > Tool Windows > Device File Explorer에서 data > data > android > 해당 패키지 > databases > 저장할 db를 선택하고 save As 한후 DB browser에서 '데이터베이스 열기' 모든파일 선택후 해당 db를 열고 확인 가능(!!단, Ch.sql.addDb에서 password가 null이 아니어야 확인 가능)
 
 ### sql[목차]
 ## Ch.sql
