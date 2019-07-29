@@ -149,7 +149,7 @@ class TagTitle(var text:String = ""):ChStyleModel(){
     val visibility:Boolean get() = text.isNotEmpty()
 }
 ```
-* object앞에 @STYLE이라는 에노테이션을 붙이면 컴파일 시 스타일 객체 속성에 대한 밸리데이션을 진행한다. 밸리데이션의 기준은 Chela Annotation에 ChProcessor에 등록되지 않은 속성 리스트인데, 여기에 등록해두지 않은 이름을 속성으로 지정하면 컴파일시 에러가 나게 된다.
+* ChStyleModel 객체에 @STYLE 에노테이션을 붙이면 컴파일 시 속성에 대한 밸리데이션을 진행한다. 밸리데이션의 기준은 Chela Annotation에 ChProcessor에 등록된 것인지 아닌지 여부인데, 여기에 등록해두지 않은 이름을 속성으로 지정하면 컴파일시 에러가 나게 된다.
 ```kt
 @STYLE
 object ProductTotal: ChStyleModel(){
@@ -159,7 +159,7 @@ object ProductTotal: ChStyleModel(){
 ```
 * ChProcessor에 등록되지 않은 속성을 뷰에 적용하고 싶으면 다음 절차에 따라 커스텀 스타일 속성을 만들어 적용할 수 있다.
   1. Ch.prop.add으로 속성을 등록한다.
-  2. STYLE 에노테이션에 만든 속성명을 인자로 기술해준다.
+  2. @STYLE 에노테이션에 만든 속성 명을 인자로 기술해준다.
 ```kt
 Ch.prop.add("scrolltotop"){view, v->
     view.scrollTo(0, 0)
@@ -171,14 +171,14 @@ open class WrapStyle: ChStyleModel(){
     var scrolltotop = true    //scrolltotop 속성이 바뀌면 render시 스크롤이 위로 움직인다.
     fun scrollToTop() = scrolltotop != scrolltotop
 }
-  3. 커스텀 속성을 상속하는 클래스를 만들면, 자식 객체에도 STYLE 어노테이션 안에 커스텀 속성 이름을 인자로 넘겨줘야 한다.
+  3. 커스텀 속성을 상속하는 클래스를 만들면, 자식 객체에도 @STYLE 어노테이션 안에 커스텀 속성 이름을 인자로 넘겨줘야 한다.
 @STYLE
 object ProductContainer: WrapStyle(){
     override val background = "#ff0000" //e: error: scrolltotop in ProductContainer of xxxxxx - invalid field
                                         //scrolltotop을 오버라이드 하지 않아도 STYLE 어노테이션으로 속성을 기술해줘야 함
 }
 ```
-* style속성이 아닌 것은 속성 앞에 @EX 어노테이션을 붙여 컴파일 에러를 피할 수 있다. 
+* 뷰에 적용할 스타일 속성이 아닌 것은 @EX 어노테이션을 붙여 컴파일 에러를 피할 수 있다. 
 ```kt
 //SplashVM
 @STYLE object Title:ChStyleModel(){
@@ -208,7 +208,7 @@ object ProductContainer: WrapStyle(){
     }
 }
 ```
-* 복잡한 Style 객체의 예시
+* 복잡한 ChStyleModel 객체의 예시
 ```kt
 //SigninVM
 @STYLE object InputId:ChStyleModel(){
