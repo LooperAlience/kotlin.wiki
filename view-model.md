@@ -138,10 +138,47 @@ override fun pauseAnimation(it: ChItem) {
 
 
 ## ChStyleModel(abstract class)
-* ChStyleModel를 상속해서 VM클래스를 만든다.
-* style인 속성 데이터(alpha, marginTop, scaleX ...)를 바꾸는 것이 기본
-* style속성이 아닌 속성에 @EX val time0 = 700 이렇게 앞에 @EX를 붙인다.
-* object앞에 @STYLE이라는 에노테이션을 붙이면 style이 아닌 속성을 쓰려고 할 때 에러가 난다.
+* ChStyleModel를 상속해서 VM클래스를 들어 뷰에 연결해두면, 랜더링시 Ch.view.property에 등록된 속성들이 뷰에 반영이 된다.
+```kt
+@STYLE
+class TagTitle(var text:String = ""):ChStyleModel(){
+    var style = "font_black"
+    var textAlignment = "center"
+    var marginStart = "16dp"
+    var marginEnd = "16dp"
+    val visibility:Boolean get() = text.isNotEmpty()
+}
+```
+* object앞에 @STYLE이라는 에노테이션을 붙이면 컴파일 시 스타일 객체 속성에 대한 밸리데이션을 진행한다. 밸리데이션의 기준은 Chela Annotation에 ChProcessor에 등록되지 않은 속성 리스트인데, 여기에 등록해두지 않은 이름을 속성으로 지정하면 컴파일시 에러가 나게 된다.
+```kt
+@STYLE
+object ProductTotal: ChStyleModel(){
+   var cnt= 0    //컴파일 에러 "e: error: cnt in ProductTotal of xxxxx- invalid field"
+   val text:String get() = "Product total : $cnt"
+}
+```
+* ChProcessor에 등록되지 않은 속성을 뷰에 적용하고 싶으면 다음 절차에 따라 커스텀 스타일 속성을 만들어 적용할 수 있다.
+  1. Ch.prop.add으로 속성을 등록한다.
+  2. STYLE 에노테이션에 만든 속성명을 인자로 기술해준다.
+```kt
+Ch.prop.add("scrolltotop"){view, v->
+    view.scrollTo(0, 0)
+}
+@STYLE("scrolltotop")
+open class WrapStyle: ChStyleModel(){
+    open val background = "#ffffff"
+    val style = "wrapper"
+    var scrolltotop = true    //scrolltotop 속성이 바뀌면 render시 스크롤이 위로 움직인다.
+    fun scrollToTop() = scrolltotop != scrolltotop
+}
+  3. 커스텀 속성을 상속하는 클래스를 만들면, 자식 객체에도 STYLE 어노테이션 안에 커스텀 속성 이름을 인자로 넘겨줘야 한다.
+@STYLE
+object ProductContainer: WrapStyle(){
+    override val background = "#ff0000" //e: error: scrolltotop in ProductContainer of xxxxxx - invalid field
+                                        //scrolltotop을 오버라이드 하지 않아도 STYLE 어노테이션으로 속성을 기술해줘야 함
+}
+```
+* style속성이 아닌 것은 속성 앞에 @EX 어노테이션을 붙여 컴파일 에러를 피할 수 있다. 
 ```kt
 //SplashVM
 @STYLE object Title:ChStyleModel(){
@@ -171,13 +208,7 @@ override fun pauseAnimation(it: ChItem) {
     }
 }
 ```
-```kt
-//SigninVM
-@STYLE object Vali1:ChStyleModel(){
-    val style = "valiError"
-    var text = ""
-}
-```
+* 복잡한 Style 객체의 예시
 ```kt
 //SigninVM
 @STYLE object InputId:ChStyleModel(){
